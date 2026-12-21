@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  Velora — the website's design system                               */
+/*                                                                     */
+/*  The same room as the app: deep ink, slow aurora colour, a fine    */
+/*  grain, and everything floating on it as frosted glass with large  */
+/*  radii and hairline borders. The palette is lifted from the app's  */
+/*  own design system (src/index.css, the Evening light), with the    */
+/*  secondary ink raised a touch because a page is read at arm's      */
+/*  length, not at editor distance.                                   */
+/*                                                                     */
+/*  Layout and spacing live in Tailwind utilities in the components.  */
+/*  What stays here is what utilities would make worse: the tokens,   */
+/*  the aurora canvas, glass, and the prose that release notes and    */
+/*  the guide render into.                                            */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  --color-canvas: #0c0e18;
+  --color-sheet: #151827;
+  --color-ink: #f2f1f8;
+  --color-ink-2: rgba(232, 230, 246, 0.76);
+  --color-ink-3: rgba(232, 230, 246, 0.56);
+  --color-accent: #9d8cff;
+  --color-accent-deep: #7c6cf0;
+  --color-accent-ink: #17132e;
+  --color-amber: #eec27f;
+  --color-rose: #e8a2b4;
+  --color-jade: #7fd1c0;
+  --color-line: rgba(255, 255, 255, 0.09);
+  --color-line-strong: rgba(255, 255, 255, 0.16);
+  --color-glass-soft: rgba(255, 255, 255, 0.055);
+  --color-glass-hover: rgba(255, 255, 255, 0.09);
+
+  --font-sans: "Inter", "Segoe UI Variable Text", "Segoe UI", -apple-system, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+
+  --radius-card: 28px;
+  --container-page: 1180px;
+  --shadow-card: 0 24px 60px -18px rgba(0, 0, 0, 0.62), 0 4px 16px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --shadow-float: 0 18px 44px -12px rgba(0, 0, 0, 0.6), 0 2px 10px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.11);
+}
+
+:root {
+  --glass: rgba(30, 33, 52, 0.58);
+  --glass-strong: rgba(34, 38, 62, 0.9);
+  --aurora-a: rgba(124, 108, 240, 0.34);
+  --aurora-b: rgba(45, 160, 170, 0.2);
+  --aurora-c: rgba(232, 162, 180, 0.16);
+  --aurora-d: rgba(242, 213, 167, 0.1);
+  color-scheme: dark;
+}
+
+html { scroll-padding-top: 110px; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16.5px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+@media (max-width: 680px) { body { font-size: 16px; } }
+
+::selection { background: rgba(157, 140, 255, 0.35); }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 6px; }
+
+/* The canvas ------------------------------------------------------- */
+
+.canvas {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden;
+  background:
+    radial-gradient(1100px 700px at 12% -10%, var(--aurora-a), transparent 62%),
+    radial-gradient(900px 640px at 92% 0%, var(--aurora-c), transparent 60%),
+    radial-gradient(1000px 760px at 85% 108%, var(--aurora-b), transparent 62%),
+    radial-gradient(760px 560px at 5% 105%, var(--aurora-d), transparent 60%),
+    linear-gradient(160deg, transparent, rgba(0, 0, 0, 0.08)),
+    var(--color-canvas);
+}
+.canvas::before, .canvas::after {
+  content: ""; position: absolute; border-radius: 9999px;
+  pointer-events: none; will-change: transform;
+}
+.canvas::before {
+  width: 860px; height: 860px; left: 10%; top: -32%;
+  background: radial-gradient(circle, var(--aurora-a) 0%, transparent 64%);
+  animation: drift-a 46s ease-in-out infinite alternate;
+}
+.canvas::after {
+  width: 760px; height: 760px; right: 0; bottom: -34%;
+  background: radial-gradient(circle, var(--aurora-b) 0%, transparent 64%);
+  animation: drift-b 58s ease-in-out infinite alternate;
+}
+@keyframes drift-a { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(140px,70px,0) scale(1.14); } }
+@keyframes drift-b { from { transform: translate3d(0,0,0) scale(1.1); } to { transform: translate3d(-120px,-60px,0) scale(0.96); } }
+.grain {
+  position: absolute; inset: 0; pointer-events: none;
+  opacity: 0.5; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.34'/%3E%3C/svg%3E");
+}
+
+/* Shared pieces ---------------------------------------------------- */
+
+@layer components {
+  .glass-card {
+    background: var(--glass);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(22px) saturate(1.35);
+    -webkit-backdrop-filter: blur(22px) saturate(1.35);
+  }
+  .eyebrow {
+    font-size: 11.5px; font-weight: 600;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--color-ink-3); margin-bottom: 22px;
+  }
+  .display { font-family: var(--font-display); letter-spacing: -0.015em; font-weight: 480; }
+  .display em, h1 em, h2 em { font-style: italic; font-weight: 380; color: var(--color-ink-3); }
+  .text-link {
+    color: var(--color-ink-2); text-decoration: underline;
+    text-underline-offset: 3px; text-decoration-color: var(--color-line-strong);
+  }
+  .text-link:hover { color: var(--color-ink); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    padding: 11px 22px; border-radius: 999px;
+    font-size: 15px; font-weight: 550; line-height: 1.2;
+    border: 1px solid transparent; cursor: pointer; text-align: center;
+    transition: transform 160ms ease, background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn-primary {
+    background: linear-gradient(180deg, #a893ff, var(--color-accent-deep));
+    color: var(--color-accent-ink);
+    box-shadow: 0 10px 28px -8px rgba(124,108,240,.65), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .btn-primary:hover { box-shadow: 0 14px 34px -8px rgba(124,108,240,.8), inset 0 1px 0 rgba(255,255,255,.35); }
+  .btn-ghost {
+    background: var(--color-glass-soft); color: var(--color-ink);
+    border-color: var(--color-line-strong);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  .btn-ghost:hover { background: var(--color-glass-hover); }
+  .btn-large { padding: 15px 30px; font-size: 16px; }
+  @media (max-width: 680px) { .btn-large { padding: 14px 24px; } }
+  .btn small { font-size: 12.5px; font-weight: 500; opacity: 0.72; }
+
+  /* CSS-built app pieces: islands, pills, dock. Never fake screenshots. */
+  .mini {
+    min-height: 104px;
+    display: flex; flex-direction: column; justify-content: center; gap: 14px;
+    padding: 22px; border-radius: 20px;
+    background:
+      radial-gradient(320px 160px at 15% 0%, rgba(124,108,240,.22), transparent 70%),
+      radial-gradient(300px 160px at 90% 110%, rgba(45,160,170,.16), transparent 70%),
+      rgba(12,14,24,.55);
+    border: 1px solid var(--color-line); overflow: hidden;
+  }
+  .doc-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 15px; border-radius: 999px;
+    background: var(--color-glass-soft); border: 1px solid var(--color-line);
+    font-family: var(--font-mono); font-size: 12.5px; color: var(--color-ink-2);
+    white-space: nowrap;
+  }
+  .doc-pill.is-active {
+    background: rgba(34,38,62,.95); border-color: var(--color-line-strong);
+    color: var(--color-ink);
+    box-shadow: 0 8px 20px -8px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .dot { width: 7px; height: 7px; border-radius: 999px; flex-shrink: 0; display: inline-block; }
+  .shot-glow {
+    position: absolute; inset: -6% 4% -10%;
+    background:
+      radial-gradient(50% 60% at 22% 20%, rgba(124,108,240,.42), transparent 70%),
+      radial-gradient(46% 56% at 82% 84%, rgba(45,160,170,.3), transparent 70%),
+      radial-gradient(38% 44% at 86% 12%, rgba(232,162,180,.2), transparent 70%);
+    filter: blur(30px); pointer-events: none;
+  }
+  .stat-value {
+    font-family: var(--font-display); line-height: 1; font-weight: 420; letter-spacing: -0.02em;
+    background: linear-gradient(115deg, #c4b5fd 0%, #e8a2b4 52%, #f2d5a7 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .coming-badge {
+    font-size: 10px; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--color-amber); border: 1px solid rgba(238,194,127,.4);
+    padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+  }
+}
+
+kbd {
+  display: inline-block; padding: 1px 7px 2px;
+  font-family: var(--font-mono); font-size: 0.82em; color: var(--color-ink-2);
+  background: var(--color-glass-soft);
+  border: 1px solid var(--color-line-strong); border-bottom-width: 2px;
+  border-radius: 7px; white-space: nowrap;
+}
+code { font-family: var(--font-mono); }
+p code, li code, td code, dd code {
+  font-size: 0.88em; color: #cbc0ff;
+  background: var(--color-glass-soft); border: 1px solid var(--color-line);
+  padding: 1px 6px; border-radius: 6px;
+}
+.caret {
+  display: inline-block; width: 8px; height: 16px; vertical-align: -3px;
+  background: var(--color-accent); border-radius: 2px;
+  animation: caret-blink 1.2s steps(1) infinite;
+}
+@keyframes caret-blink { 50% { opacity: 0; } }
+
+/* Reveal: short and physical, once, and never for reduced motion. */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 700ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* Prose: release notes (renderer output) and the guide ------------ */
+
+.prose-velora { color: var(--color-ink-2); font-size: 15.5px; min-width: 0; }
+.prose-velora > *:first-child { margin-top: 0; }
+.prose-velora p { margin: 14px 0; }
+.prose-velora h4 { font-family: var(--font-display); font-size: 20px; font-weight: 540; color: var(--color-ink); margin: 28px 0 8px; }
+.prose-velora h5 { font-size: 15px; font-weight: 650; color: var(--color-ink); margin: 20px 0 6px; }
+.prose-velora ul, .prose-velora ol { margin: 10px 0; padding-left: 22px; display: grid; gap: 7px; }
+.prose-velora ul { list-style: disc; }
+.prose-velora ol { list-style: decimal; }
+.prose-velora li::marker { color: var(--color-accent); }
+.prose-velora strong { color: var(--color-ink); font-weight: 620; }
+.prose-velora pre {
+  margin: 16px 0; padding: 18px 20px; overflow-x: auto;
+  background: rgba(14,16,28,.9); border: 1px solid var(--color-line);
+  border-radius: 16px; font-size: 13px; line-height: 1.7; color: #d8d3f5;
+  font-family: var(--font-mono);
+}
+.prose-velora blockquote { margin: 16px 0; padding: 4px 0 4px 20px; border-left: 2px solid rgba(157,140,255,.35); color: var(--color-ink-3); }
+.prose-velora hr { border: 0; border-top: 1px solid var(--color-line); margin: 26px 0; }
+.prose-velora a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(157,140,255,.4); }
+.prose-velora a:hover { color: #c4b5fd; }
+.table-scroll { overflow-x: auto; margin: 16px 0; }
+.prose-velora table { border-collapse: collapse; font-size: 14px; min-width: 100%; }
+.prose-velora th, .prose-velora td { text-align: left; padding: 10px 16px 10px 0; border-bottom: 1px solid var(--color-line); vertical-align: top; }
+.prose-velora th { color: var(--color-ink); font-weight: 620; }
+
+@media (prefers-reduced-motion: reduce) {
+  .canvas::before, .canvas::after, .caret { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { transition-duration: 1ms !important; }
+}
