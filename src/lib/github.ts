@@ -204,7 +204,7 @@ export const FALLBACK: ReleaseData = (() => {
 /*                                                                     */
 /*  Tauri's Windows build produces an NSIS setup .exe and an .msi,    */
 /*  and the updater later adds .sig and .json files beside them.      */
-/*  The setup .exe is what most people want, so it leads; the .msi     */
+/*  Adil wants the .msi to lead, the way VS Code offers its installer;     */
 /*  is offered second. Signatures and metadata are never downloads.    */
 /* ------------------------------------------------------------------ */
 
@@ -235,9 +235,9 @@ export function pickInstallers(assets: ReleaseAsset[]): PickedInstallers {
   exes.sort((a, b) => rank(a) - rank(b));
   msis.sort((a, b) => rank(a) - rank(b));
 
-  const primary = exes[0] ?? msis[0] ?? null;
-  const secondary = primary && /\.exe$/i.test(primary.name) ? (msis[0] ?? null) : null;
-  return { primary, secondary, installers: [...exes, ...msis] };
+  const primary = msis[0] ?? exes[0] ?? null;
+  const secondary = primary && /\.msi$/i.test(primary.name) ? (exes[0] ?? null) : null;
+  return { primary, secondary, installers: [...msis, ...exes] };
 }
 
 export function installerLabel(asset: ReleaseAsset): string {
