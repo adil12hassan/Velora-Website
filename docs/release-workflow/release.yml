@@ -1,35 +1,109 @@
 name: Release Velora for Windows
 
 # Put this file at .github/workflows/release.yml in the velora-ide
-# repository. It runs only when a version tag like v0.4.0 is pushed.
-# Ordinary commits to main still run the existing CI checks, but they
-# do not create a public release or a new installer.
+# repository. It follows how Adil actually works: testing happens on a
+# separate branch, and merging that branch into main is the release
+# signal. The moment code lands on main, this workflow tests it, builds
+# the Windows installers, and puts them on the GitHub Release for the
+# app's version — replacing the old installer of the same name. The
+# website reads GitHub's latest release, so its download button finds
+# the new file by itself.
+#
+# Documentation-only merges don't trigger a build. A skipped run isn't
+# a failure; GitHub simply doesn't start the workflow.
 
 on:
   push:
-    tags:
-      - "v*.*.*"
+    branches: [main]
+    paths-ignore:
+      - "**/*.md"
+      - "docs/**"
+      - ".github/ISSUE_TEMPLATE/**"
+      - "LICENSE"
+      - ".editorconfig"
+      - ".gitattributes"
+  # A manual run is for testing the machinery itself. It builds whatever
+  # version main currently declares, exactly like a merge would.
+  workflow_dispatch:
 
-# The built-in GITHUB_TOKEN needs permission to create the release and
-# upload its installer files. No personal access token is needed.
+# The built-in GITHUB_TOKEN is enough. It needs permission to create a
+# release and upload assets, and nothing beyond that. No personal token.
 permissions:
   contents: write
 
+# Two merges close together queue rather than race. Cancelling a release
+# halfway through an upload could leave the download missing, so this
+# workflow never cancels itself.
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-main
   cancel-in-progress: false
 
 jobs:
-  windows:
-    name: Build Windows installers
+  # Tests gate the installer. Nothing gets published from code that
+  # failed its own checks — a missing installer is better than a broken
+  # one wearing a version number.
+  test:
+    name: Test before publishing
     runs-on: windows-latest
-
     steps:
-      - name: Check out the tagged code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Install Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build the interface
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache cargo
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Check formatting
+        run: cargo fmt --manifest-path src-tauri/Cargo.toml --check
+
+      - name: Lint
+        run: cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
+
+      - name: Test the Rust core
+        run: cargo test --manifest-path src-tauri/Cargo.toml
+
+  release:
+    name: Build and publish the Windows installers
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The app declares its own version. If the three places disagree,
+      # the run stops here with a clear message, because publishing a
+      # guess would put the wrong number on the website.
+      - name: Read and verify the version
+        id: version
+        shell: pwsh
+        run: |
+          $pkg = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $tauri = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          $cargoLine = Select-String -Path src-tauri/Cargo.toml -Pattern '^\s*version\s*=\s*"([^"]+)"' | Select-Object -First 1
+          $cargo = $cargoLine.Matches[0].Groups[1].Value
+          Write-Host "package.json=$pkg tauri.conf.json=$tauri Cargo.toml=$cargo"
+          if ($pkg -ne $tauri -or $pkg -ne $cargo) {
+            Write-Error "Version mismatch: package.json is $pkg, tauri.conf.json is $tauri, Cargo.toml is $cargo. Make all three agree, then merge again."
+            exit 1
+          }
+          "version=$pkg" >> $env:GITHUB_OUTPUT
+          "tag=v$pkg" >> $env:GITHUB_OUTPUT
+
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
@@ -37,7 +111,7 @@ jobs:
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Cache Rust build files
+      - name: Cache cargo
         uses: swatinem/rust-cache@v2
         with:
           workspaces: src-tauri
@@ -45,21 +119,50 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
-      # Tauri's official action runs the production build, creates the
-      # GitHub Release for the pushed tag, and uploads the installers
-      # produced by the bundle settings in tauri.conf.json.
-      - name: Build Velora and publish the release
-        uses: tauri-apps/tauri-action@v0
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          tagName: ${{ github.ref_name }}
-          releaseName: "Velora ${{ github.ref_name }}"
-          releaseBody: |
-            Velora ${{ github.ref_name }} for Windows.
+      # Tauri's bundle targets produce the NSIS setup .exe and the .msi
+      # under src-tauri/target/release/bundle/, named like
+      # Velora_0.4.0_x64-setup.exe — exactly what the website looks for.
+      - name: Build Velora
+        run: npm run tauri build
 
-            Download the setup `.exe` for the normal installation, or use
-            the `.msi` if you prefer Windows Installer. The full release
-            notes and project links are also available on Velora's website.
-          releaseDraft: false
-          prerelease: false
+      # Create the release for this version if it's new, then upload with
+      # --clobber. Clobber is the important word: an asset with the same
+      # name gets removed and the newly generated one takes its place,
+      # which is exactly the behaviour Adil asked for. Older versions
+      # keep their own releases and stay downloadable.
+      - name: Publish to the version's release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.version.outputs.tag }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          $assets = Get-ChildItem -Recurse src-tauri/target/release/bundle -Include *.exe,*.msi |
+            Where-Object { $_.FullName -match '\\(nsis|msi)\\' }
+          if (-not $assets) { Write-Error "No installers found under bundle/"; exit 1 }
+          $assets | ForEach-Object { Write-Host "Installer: $($_.Name) ($([math]::Round($_.Length/1MB,1)) MB)" }
+
+          gh release view $env:TAG *> $null
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host "Creating release $env:TAG"
+            gh release create $env:TAG --target $env:GITHUB_SHA `
+              --title "Velora $env:TAG" `
+              --generate-notes
+          } else {
+            # Same version, new code. That can be exactly what Adil wants
+            # (a rebuilt installer), but it can also mean the version
+            # wasn't bumped — so say it plainly in the run summary
+            # instead of failing him unexpectedly.
+            $existing = gh release view $env:TAG --json assets --jq '.assets[].name'
+            if ($existing) {
+              "### Installer replaced under $($env:TAG)" >> $env:GITHUB_STEP_SUMMARY
+              "" >> $env:GITHUB_STEP_SUMMARY
+              "This merge didn't bump the version, so the new installer replaces the old one on the **$($env:TAG)** release. If this merge deserved its own version number, bump package.json, tauri.conf.json and Cargo.toml together and merge again." >> $env:GITHUB_STEP_SUMMARY
+              Write-Host "::warning::Replacing installers on $env:TAG — the version wasn't bumped in this merge."
+            }
+          }
+
+          gh release upload $env:TAG $assets.FullName --clobber
+          "### Velora $($env:TAG) is downloadable" >> $env:GITHUB_STEP_SUMMARY
+          "" >> $env:GITHUB_STEP_SUMMARY
+          "The website reads the latest GitHub release, so its download button finds this installer by itself. Visitors from the last half hour may keep a cached answer briefly." >> $env:GITHUB_STEP_SUMMARY
