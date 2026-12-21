@@ -75,6 +75,9 @@ function useSmoothScroll() {
 }
 
 const NAV = [
+  { to: '/design', label: 'Design' },
+  { to: '/features', label: 'Features' },
+  { to: '/performance', label: 'Performance' },
   { to: '/download', label: 'Download' },
   { to: '/guide', label: 'Guide' },
   { to: '/releases', label: 'Releases' },
@@ -112,7 +115,7 @@ export function Layout() {
       <header className="sticky top-3.5 z-50 mx-auto mt-3.5 max-w-[calc(1180px+48px)] px-6 max-[680px]:px-3.5">
         <nav
           aria-label="Primary"
-          className="flex items-center gap-7 rounded-full border border-line-strong bg-[rgba(26,29,48,0.72)] py-2.5 pr-3 pl-5 shadow-float backdrop-blur-[24px] backdrop-saturate-[1.4] max-[880px]:flex-wrap max-[880px]:gap-2.5 max-[880px]:rounded-[28px] max-[880px]:pl-[18px]"
+          className="flex items-center gap-4 rounded-full border border-line-strong bg-[rgba(26,29,48,0.82)] py-2.5 pr-3 pl-5 shadow-float backdrop-blur-[12px] backdrop-saturate-[1.2] max-[1080px]:flex-wrap max-[1080px]:gap-2.5 max-[1080px]:rounded-[28px] max-[1080px]:pl-[18px]"
         >
           <Brand />
           <button
@@ -120,21 +123,21 @@ export function Layout() {
             aria-expanded={open}
             aria-controls="nav-links"
             onClick={() => setOpen((v) => !v)}
-            className="order-2 hidden h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-line bg-glass-soft text-ink max-[880px]:inline-flex"
+            className="order-2 hidden h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-line bg-glass-soft text-ink max-[1080px]:inline-flex"
           >
             <span className="sr-only">Menu</span>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>
           </button>
           <ul
             id="nav-links"
-            className={`mx-auto flex gap-1 max-[880px]:order-3 max-[880px]:mt-1.5 max-[880px]:w-full max-[880px]:flex-col max-[880px]:gap-0.5 max-[880px]:border-t max-[880px]:border-line max-[880px]:px-1 max-[880px]:pt-2 max-[880px]:pb-2.5 ${open ? '' : 'max-[880px]:hidden'}`}
+            className={`mx-auto flex gap-1 max-[1080px]:order-3 max-[1080px]:mt-1.5 max-[1080px]:w-full max-[1080px]:flex-col max-[1080px]:gap-0.5 max-[1080px]:border-t max-[1080px]:border-line max-[1080px]:px-1 max-[1080px]:pt-2 max-[1080px]:pb-2.5 ${open ? '' : 'max-[1080px]:hidden'}`}
           >
             {NAV.map((item) => (
               <li key={item.to}>
                 <NavLink
                   to={item.to}
                   className={({ isActive }) =>
-                    `block rounded-full px-3.5 py-2 text-[14.5px] font-medium transition-colors max-[880px]:px-4 max-[880px]:py-3 max-[880px]:text-base ${
+                    `block rounded-full px-3 py-2 text-[14px] font-medium transition-colors max-[1080px]:px-4 max-[1080px]:py-3 max-[1080px]:text-base ${
                       isActive ? 'bg-glass-hover text-ink' : 'text-ink-2 hover:bg-glass-hover hover:text-ink'
                     }`
                   }
@@ -144,7 +147,7 @@ export function Layout() {
               </li>
             ))}
           </ul>
-          <div className="ml-auto flex items-center gap-3.5 max-[880px]:gap-2.5">
+          <div className="ml-auto flex items-center gap-3.5 max-[1080px]:gap-2.5">
             <a href={REPO_URL} aria-label="Velora on GitHub" className="inline-flex items-center gap-2 text-[14.5px] font-medium text-ink-2 hover:text-ink max-[680px]:hidden">
               <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.06-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" /></svg>
               <span className="max-[1080px]:hidden">GitHub</span>
@@ -166,7 +169,7 @@ export function Layout() {
         <Outlet />
       </main>
 
-      <footer className="border-t border-line bg-[rgba(12,14,24,0.55)] backdrop-blur-[18px]">
+      <footer className="border-t border-line bg-[rgba(12,14,24,0.72)] backdrop-blur-[8px]">
         <div className="mx-auto grid max-w-page grid-cols-[1.4fr_1fr] gap-x-20 gap-y-[50px] px-6 pt-[70px] pb-[50px] max-[680px]:grid-cols-1">
           <div>
             <Brand size={28} />
@@ -183,8 +186,9 @@ export function Layout() {
             <div>
               <h3 className="mb-[18px] text-[11.5px] font-[650] tracking-[0.2em] text-ink-3 uppercase">Velora</h3>
               <ul className="grid gap-[11px] text-[15px] text-ink-2 [&_a:hover]:text-ink">
-                <li><Link to="/#design">Design</Link></li>
-                <li><Link to="/#features">Features</Link></li>
+                <li><Link to="/design">Design</Link></li>
+                <li><Link to="/features">Features</Link></li>
+                <li><Link to="/performance">Performance</Link></li>
                 <li><Link to="/guide">Guide</Link></li>
                 <li><Link to="/download">Download</Link></li>
                 <li><Link to="/releases">Releases</Link></li>

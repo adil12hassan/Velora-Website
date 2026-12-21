@@ -39,7 +39,10 @@ see today — and it's a designed state, not a broken one.
 
 | Route | What it holds |
 | --- | --- |
-| `/` | The studio itself: hero with the real app screenshot and the live download area, the design pieces, what works today, the three measured performance numbers, what's coming and not pretended at. |
+| `/` | The front door: hero with the real app screenshot and live download, then a card for each room with links onward. |
+| `/design` | The studio canvas itself — command island, pills, cards, sheet, dock, typefaces and lights. |
+| `/features` | What works today, plus what's coming and not pretended at. |
+| `/performance` | The three measured numbers, where the speed comes from, and what we won't claim yet. |
 | `/download` | The live latest release, installer buttons with sizes when they exist, everything attached to the release, checksums when GitHub provides them, platforms honestly sequenced, the source build, requirements, and setup .exe versus MSI. |
 | `/releases` | Every GitHub release with its full notes, date and installers, rendered safely. Nothing here is maintained by hand. |
 | `/guide` | One route with a sticky contents card: getting started, the command island, shortcuts, editing, terminal and running code, Git, previews and browser, autosave and recovery, settings and themes, what the core enforces. Real content only, from the repo's own documentation. |
@@ -189,7 +192,7 @@ src/
   components/
     Layout.tsx          floating nav island, footer, Lenis and anchor rules
     ui.tsx              reveals, download buttons in both states, code blocks
-  pages/                Home, Download, Releases, Guide, About, NotFound
+  pages/                Home, Design, Features, Performance, Download, Releases, Guide, About, NotFound
 public/assets/
   velora.svg            the mark, straight from the app
   velora-app.webp/.jpg  the real desktop app (WebP with a JPEG fallback)

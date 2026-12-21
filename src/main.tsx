@@ -6,7 +6,10 @@ import { ReleasesProvider } from './lib/releases';
 import { About } from './pages/About';
 import { Download } from './pages/Download';
 import { Guide } from './pages/Guide';
+import { Design } from './pages/Design';
+import { Features } from './pages/Features';
 import { Home } from './pages/Home';
+import { Performance } from './pages/Performance';
 import { NotFound } from './pages/NotFound';
 import { Releases } from './pages/Releases';
 import './index.css';
@@ -21,6 +24,9 @@ createRoot(root).render(
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<Home />} />
+            <Route path="design" element={<Design />} />
+            <Route path="features" element={<Features />} />
+            <Route path="performance" element={<Performance />} />
             <Route path="download" element={<Download />} />
             <Route path="guide" element={<Guide />} />
             <Route path="releases" element={<Releases />} />

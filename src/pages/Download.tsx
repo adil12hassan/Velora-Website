@@ -204,7 +204,7 @@ export function Download() {
           </ul>
           <p className="mt-5 text-sm text-ink-3">
             No minimum-spec table here, because none has been measured. The{' '}
-            <Link className="text-link" to="/#performance">performance numbers</Link> that have been are on the home page.
+            <Link className="text-link" to="/performance">performance numbers</Link> live on their own page.
           </p>
         </Reveal>
       </div>
