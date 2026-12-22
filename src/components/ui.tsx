@@ -119,7 +119,7 @@ export function DownloadButtons({
         </a>
         {secondary ? (
           <a className={`btn btn-ghost${size}`} href={secondary.browser_download_url}>
-            MSI instead
+            {/\.msi$/i.test(secondary.name) ? 'MSI instead' : 'Setup .exe instead'}
             {formatSize(secondary.size) ? <small>{formatSize(secondary.size)}</small> : null}
           </a>
         ) : (

@@ -20,7 +20,7 @@ export const REPO = 'adil12hassan/velora-ide';
 export const REPO_URL = `https://github.com/${REPO}`;
 const API = `https://api.github.com/repos/${REPO}`;
 const CACHE_KEY = 'velora:github-releases:v2';
-const CACHE_MS = 30 * 60 * 1000; // half an hour — kind to GitHub's unauthenticated limit
+const CACHE_MS = 2 * 60 * 1000; // half an hour — kind to GitHub's unauthenticated limit
 
 /* Schemas are deliberately defensive: fields GitHub may omit or null
    get honest defaults, unknown fields are dropped, and a release with
