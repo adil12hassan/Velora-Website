@@ -48,10 +48,9 @@ export function Home() {
 
         <Reveal as="figure" className="relative mx-auto mt-[clamp(56px,8vw,92px)] max-w-[1080px]">
           <div className="shot-glow" aria-hidden="true" />
-          <picture className="relative block rounded-[34px] border border-line-strong bg-[rgba(34,38,62,0.55)] p-2.5 shadow-[0_60px_120px_-40px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-[8px] max-[680px]:rounded-3xl max-[680px]:p-1.5">
-            <source type="image/webp" srcSet="/assets/velora-app-800.webp 800w, /assets/velora-app.webp 1440w" sizes="(max-width: 760px) 94vw, (max-width: 1200px) 90vw, 1080px" />
+          <picture className="shot-frame relative block rounded-[34px] border border-line-strong bg-[rgba(34,38,62,0.55)] p-2.5 shadow-[0_60px_120px_-40px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-[8px] max-[680px]:rounded-3xl max-[680px]:p-1.5">
             <img
-              src="/assets/velora-app.jpg" width="1440" height="900" fetchPriority="high"
+              src="/assets/velora-app.svg" width="1440" height="900" fetchPriority="high"
               className="block h-auto w-full rounded-[25px] max-[680px]:rounded-[18px]"
               alt="Velora itself, running as a real desktop app. Its welcome screen floats as one large frosted-glass card on a deep ink canvas lit by iris and jade aurora colour, with a centred command island at the top and a capsule dock at the bottom. The greeting reads “Good morning, Adil. What are we building?”"
             />
@@ -71,9 +70,9 @@ export function Home() {
         >
           <span id="explore-title">One studio,<br /><em>several rooms.</em></span>
         </SectionHead>
-        <div className="grid grid-cols-3 gap-[18px] max-[980px]:grid-cols-1">
+        <div className="room-grid grid grid-cols-3 gap-[18px] max-[980px]:grid-cols-1">
           {ROOMS.map((room) => (
-            <Reveal as="article" key={room.to} className="glass-card px-8 pt-[30px] pb-[34px]">
+            <Reveal as="article" key={room.to} className="glass-card lift px-8 pt-[30px] pb-[34px]">
               <p className="text-[11px] font-[650] tracking-[0.18em] text-amber uppercase">{room.eyebrow}</p>
               <h3 className="mt-3.5 mb-2.5 font-display text-2xl font-[540] tracking-[-0.01em]">{room.title}</h3>
               <p className="text-[15.5px] text-ink-2">{room.body}</p>

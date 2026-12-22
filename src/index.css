@@ -100,8 +100,21 @@ body {
   background: radial-gradient(circle, var(--aurora-b) 0%, transparent 64%);
   animation: drift-b 58s ease-in-out infinite alternate;
 }
-@keyframes drift-a { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(140px,70px,0) scale(1.14); } }
-@keyframes drift-b { from { transform: translate3d(0,0,0) scale(1.1); } to { transform: translate3d(-120px,-60px,0) scale(0.96); } }
+@keyframes drift-a { from { transform: translate3d(0,0,0) scale(1); opacity: .75; } to { transform: translate3d(140px,70px,0) scale(1.14); opacity: 1; } }
+@keyframes drift-b { from { transform: translate3d(0,0,0) scale(1.1); opacity: 1; } to { transform: translate3d(-120px,-60px,0) scale(0.96); opacity: .7; } }
+/* A third, warmer light crossing the room on its own slow path, so the
+   background never settles into a printed gradient. */
+.aurora-c {
+  position: absolute; width: 640px; height: 640px; left: 58%; top: 34%;
+  border-radius: 9999px; pointer-events: none; will-change: transform, opacity;
+  background: radial-gradient(circle, var(--aurora-c) 0%, transparent 64%);
+  animation: drift-c 64s ease-in-out infinite alternate;
+}
+@keyframes drift-c {
+  from { transform: translate3d(0,0,0) scale(0.92); opacity: .55; }
+  50% { opacity: .95; }
+  to { transform: translate3d(-260px,120px,0) scale(1.12); opacity: .65; }
+}
 .grain {
   position: absolute; inset: 0; pointer-events: none;
   opacity: 0.5; mix-blend-mode: overlay;
@@ -125,7 +138,14 @@ body {
     color: var(--color-ink-3); margin-bottom: 22px;
   }
   .display { font-family: var(--font-display); letter-spacing: -0.015em; font-weight: 480; }
-  .display em, h1 em, h2 em { font-style: italic; font-weight: 380; color: var(--color-ink-3); }
+  .display em, h1 em, h2 em {
+    font-style: italic; font-weight: 380; color: var(--color-ink-3);
+    background: linear-gradient(100deg, #b7a8ff 0%, #e8a2b4 38%, #f2d5a7 62%, #7fd1c0 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: aurora-text 9s ease-in-out infinite alternate;
+  }
   .text-link {
     color: var(--color-ink-2); text-decoration: underline;
     text-underline-offset: 3px; text-decoration-color: var(--color-line-strong);
@@ -137,15 +157,23 @@ body {
     padding: 11px 22px; border-radius: 999px;
     font-size: 15px; font-weight: 550; line-height: 1.2;
     border: 1px solid transparent; cursor: pointer; text-align: center;
-    transition: transform 160ms ease, background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
   }
-  .btn:hover { transform: translateY(-1px); }
-  .btn:active { transform: translateY(0); }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0) scale(0.98); }
   .btn-primary {
+    position: relative; overflow: hidden; isolation: isolate;
     background: linear-gradient(180deg, #a893ff, var(--color-accent-deep));
     color: var(--color-accent-ink);
     box-shadow: 0 10px 28px -8px rgba(124,108,240,.65), inset 0 1px 0 rgba(255,255,255,.35);
   }
+  /* One pass of light across the primary button when it is reached for. */
+  .btn-primary::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%);
+    transform: translateX(-120%); transition: transform 650ms ease;
+  }
+  .btn-primary:hover::after, .btn-primary:focus-visible::after { transform: translateX(120%); }
   .btn-primary:hover { box-shadow: 0 14px 34px -8px rgba(124,108,240,.8), inset 0 1px 0 rgba(255,255,255,.35); }
   .btn-ghost {
     background: var(--color-glass-soft); color: var(--color-ink);
@@ -188,7 +216,17 @@ body {
       radial-gradient(46% 56% at 82% 84%, rgba(45,160,170,.3), transparent 70%),
       radial-gradient(38% 44% at 86% 12%, rgba(232,162,180,.2), transparent 70%);
     filter: blur(16px); pointer-events: none;
+    animation: glow-breathe 7s ease-in-out infinite alternate;
   }
+  /* The screenshot floats, barely: a slow rise and settle, with a sheen
+     that crosses the glass once when the pointer arrives. */
+  .shot-frame { overflow: hidden; animation: shot-float 9s ease-in-out infinite alternate; }
+  .shot-frame::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.09) 50%, transparent 65%);
+    transform: translateX(-130%); transition: transform 1100ms ease;
+  }
+  .shot-frame:hover::after { transform: translateX(130%); }
   .stat-value {
     font-family: var(--font-display); line-height: 1; font-weight: 420; letter-spacing: -0.02em;
     background: linear-gradient(115deg, #c4b5fd 0%, #e8a2b4 52%, #f2d5a7 100%);
@@ -224,6 +262,31 @@ p code, li code, td code, dd code {
 /* Reveal: short and physical, once, and never for reduced motion. */
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity 700ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1); }
 .reveal.is-in { opacity: 1; transform: none; }
+/* The rooms arrive one after another, not all at once. */
+.room-grid .reveal:nth-child(2) { transition-delay: 70ms; }
+.room-grid .reveal:nth-child(3) { transition-delay: 140ms; }
+.room-grid .reveal:nth-child(4) { transition-delay: 210ms; }
+.room-grid .reveal:nth-child(5) { transition-delay: 280ms; }
+.room-grid .reveal:nth-child(6) { transition-delay: 350ms; }
+
+/* Motion that carries the room: page changes, card lift, living light. */
+.page-enter { animation: page-enter 560ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(14px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes aurora-text { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes glow-breathe { from { opacity: .65; transform: scale(0.985); } to { opacity: 1; transform: scale(1.02); } }
+@keyframes shot-float { from { transform: translateY(0); } to { transform: translateY(-7px); } }
+.glass-card { transition: border-color 300ms ease, box-shadow 300ms ease; }
+.glass-card:hover {
+  border-color: var(--color-line-strong);
+  box-shadow: 0 32px 72px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(157,140,255,.08), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.lift { transition: opacity 700ms ease, transform 450ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms ease, box-shadow 300ms ease; }
+.lift.is-in:hover { transform: translateY(-5px); }
+/* The stagger delay is for arriving, never for answering the pointer. */
+.room-grid .reveal:hover { transition-delay: 0ms; }
 
 /* Prose: release notes (renderer output) and the guide ------------ */
 
@@ -253,7 +316,9 @@ p code, li code, td code, dd code {
 .prose-velora th { color: var(--color-ink); font-weight: 620; }
 
 @media (prefers-reduced-motion: reduce) {
-  .canvas::before, .canvas::after, .caret { animation: none; }
+  .canvas::before, .canvas::after, .aurora-c, .caret,
+  .page-enter, .shot-frame, .shot-glow, .display em, h1 em, h2 em { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  *, *::before, *::after { transition-duration: 1ms !important; }
+  .lift.is-in:hover, .btn:hover { transform: none; }
+  *, *::before, *::after { transition-duration: 1ms !important; transition-delay: 0ms !important; }
 }

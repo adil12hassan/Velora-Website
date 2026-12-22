@@ -11,21 +11,21 @@
     <link rel="icon" href="/assets/velora.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/assets/velora.svg" />
     <!--
-      Social cards use the real desktop app, not a render.
-      After the site has its final domain, make og:image and twitter:image
-      absolute (https://your-domain/assets/velora-social.jpg) - most
-      scrapers resolve the root-relative path, a few insist on a full URL.
+      Social cards use the real desktop app, not a render. The image is
+      the screenshot that already lives in the Velora repository, at an
+      absolute address, because link scrapers (WhatsApp included) want
+      a full URL to a real PNG or JPG and do not read SVG previews.
     -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Velora" />
     <meta property="og:title" content="Velora - a quiet studio for code" />
     <meta property="og:description" content="A premium desktop IDE with a Rust core, designed from scratch rather than borrowed from another editor. By ARQYON Tech." />
-    <meta property="og:image" content="/assets/velora-social.jpg" />
+    <meta property="og:image" content="https://raw.githubusercontent.com/adil12hassan/Velora-IDE/main/docs/screenshots/welcome.png" />
     <meta property="og:image:alt" content="Velora's welcome screen: frosted glass cards floating on a deep ink canvas lit by aurora colour." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Velora - a quiet studio for code" />
     <meta name="twitter:description" content="A premium desktop IDE with a Rust core, designed from scratch rather than borrowed from another editor. By ARQYON Tech." />
-    <meta name="twitter:image" content="/assets/velora-social.jpg" />
+    <meta name="twitter:image" content="https://raw.githubusercontent.com/adil12hassan/Velora-IDE/main/docs/screenshots/welcome.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />

@@ -110,7 +110,7 @@ export function Layout() {
       >
         Skip to content
       </a>
-      <div className="canvas" aria-hidden="true"><div className="grain" /></div>
+      <div className="canvas" aria-hidden="true"><div className="aurora-c" /><div className="grain" /></div>
 
       <header className="sticky top-3.5 z-50 mx-auto mt-3.5 max-w-[calc(1180px+48px)] px-6 max-[680px]:px-3.5">
         <nav
@@ -165,7 +165,7 @@ export function Layout() {
         </nav>
       </header>
 
-      <main id="main">
+      <main id="main" key={location.pathname} className="page-enter">
         <Outlet />
       </main>
 
