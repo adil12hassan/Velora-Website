@@ -10,7 +10,7 @@ button finds the new file by itself. Nobody edits the site to ship an installer.
 ## The one file Adil pushes himself
 
 Copy `release.yml` from this folder to this exact place in the
-**velora-ide** repository — the app, not the website:
+**velora-ide** repository - the app, not the website:
 
 ```text
 .github/workflows/release.yml
@@ -38,7 +38,7 @@ creates automatically for every run. Don't create a personal access token.
 3. **The workflow reads the version from the app itself**, in `package.json`,
    `src-tauri/tauri.conf.json` and `src-tauri/Cargo.toml`. If those three
    disagree, the run stops with a clear message rather than guessing.
-4. **Tauri builds the installers** — the NSIS setup `.exe` and the `.msi`,
+4. **Tauri builds the installers** - the NSIS setup `.exe` and the `.msi`,
    named like `Velora_0.4.0_x64-setup.exe`, which is exactly what the website
    looks for. The setup leads, the MSI comes second.
 5. **The release updates in place.** If `v<version>` doesn't exist yet, the
@@ -60,7 +60,7 @@ download button pointing at nothing.
 This is the one thing that can surprise him, so the workflow says it out loud.
 
 If a merge changes code without bumping the version, the new installer replaces
-the old one **under the same number**. Sometimes that's exactly right — a
+the old one **under the same number**. Sometimes that's exactly right - a
 rebuilt v0.3.0 after a small fix. Sometimes it means a real version got hidden
 inside an old name. The workflow doesn't fail him for it; it puts a plain
 warning in the run summary so he can decide. When a merge deserves its own
@@ -97,7 +97,7 @@ isn't infrastructure, it's signing and app code:
    permission nobody had granted, and no test caught it because no test opens a
    window. The update button gets its capability on day one.
 4. **The interface itself:** a quiet check on launch, a pill in the dock when a
-   version exists, download with progress, then restart when Adil chooses —
+   version exists, download with progress, then restart when Adil chooses -
    never a forced restart with unsaved work in the studio.
 
 Windows code-signing is separate from all of this. The updater keypair is free

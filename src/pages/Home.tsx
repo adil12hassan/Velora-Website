@@ -11,7 +11,7 @@ const ROOMS = [
   { to: '/design', eyebrow: 'The design', title: 'Nothing was borrowed', body: "No activity bar, no tab strip, no status bar. A command island, document pills, glass cards and a dock, floating on aurora light.", cta: 'See the studio canvas' },
   { to: '/features', eyebrow: 'What works today', title: 'Serious underneath', body: 'A real terminal, F5 to run the file in front of you, Git that acts, previews, and crash recovery that keeps your work safe.', cta: 'Read the features' },
   { to: '/performance', eyebrow: 'Performance', title: '31 ms for 12,001 files', body: "Three measured numbers and no adjectives. The heavy panels load lazily, so startup doesn't pay for what you never open.", cta: 'Check the measurements' },
-  { to: '/guide', eyebrow: 'Guide', title: 'Learn the studio', body: 'Shortcuts, editing, terminal, Git, previews, autosave and the rules the Rust core enforces — the practical manual.', cta: 'Open the guide' },
+  { to: '/guide', eyebrow: 'Guide', title: 'Learn the studio', body: 'Shortcuts, editing, terminal, Git, previews, autosave and the rules the Rust core enforces - the practical manual.', cta: 'Open the guide' },
   { to: '/releases', eyebrow: 'Releases', title: 'Every version, honestly', body: 'Full notes for every release, straight from GitHub, including the bugs real use found and what fixed them.', cta: 'Browse releases' },
   { to: '/about', eyebrow: 'Open source', title: 'MIT, meant sincerely', body: 'ARQYON Tech, one maintainer, AI assistance credited plainly, and a clear way to contribute or report a problem.', cta: 'About the project' },
 ];
@@ -22,7 +22,7 @@ export function Home() {
 
   return (
     <>
-      <PageTitle title="Velora — a quiet studio for code" />
+      <PageTitle title="Velora - a quiet studio for code" />
 
       <section className="mx-auto max-w-page px-6 pt-[clamp(70px,10vw,130px)] text-center" aria-labelledby="hero-title">
         <Reveal className="mx-auto max-w-[820px]">
@@ -31,7 +31,7 @@ export function Home() {
             A quiet studio<br /><em>for code.</em>
           </h1>
           <p className="mx-auto mt-8 max-w-[640px] text-[clamp(17px,2vw,19.5px)] text-ink-2">
-            Velora is a premium desktop IDE with a native Rust core — designed from scratch
+            Velora is a premium desktop IDE with a native Rust core - designed from scratch
             rather than borrowed from another editor. Your project floats on a calm, lit canvas
             as frosted glass, and nothing sits on screen that you didn't ask for.
           </p>
@@ -57,7 +57,7 @@ export function Home() {
             />
           </picture>
           <figcaption className="relative mt-[22px] text-sm text-ink-3">
-            The real desktop app, not a render — Velora's welcome screen, with the command island
+            The real desktop app, not a render - Velora's welcome screen, with the command island
             above and the dock below.
           </figcaption>
         </Reveal>
@@ -67,7 +67,7 @@ export function Home() {
       <section className="mx-auto max-w-page px-6 pt-[clamp(80px,11vw,150px)]" aria-labelledby="explore-title">
         <SectionHead
           eyebrow="Explore Velora"
-          lede={<>Each part of the studio has its own page now. Start wherever your curiosity is — the download will still be here when you come back.</>}
+          lede={<>Each part of the studio has its own page now. Start wherever your curiosity is - the download will still be here when you come back.</>}
         >
           <span id="explore-title">One studio,<br /><em>several rooms.</em></span>
         </SectionHead>
@@ -87,7 +87,7 @@ export function Home() {
         <Reveal>
           <img src="/assets/velora.svg" alt="" width="64" height="64" className="mx-auto rounded-2xl shadow-float" />
           <h2 id="closing-title" className="display mt-9 text-[clamp(32px,4.4vw,48px)] leading-[1.12]">
-            <em>Velum</em> — a veil, a sail,<br />and the light that moves across one.
+            <em>Velum</em> - a veil, a sail,<br />and the light that moves across one.
           </h2>
           <p className="mx-auto mt-6 max-w-[520px] text-ink-2">
             That's the whole interface, really: glass over moving colour, with the work itself kept

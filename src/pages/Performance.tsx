@@ -4,11 +4,11 @@ import { PageTitle, Reveal, SectionHead } from '../components/ui';
 export function Performance() {
   return (
     <>
-      <PageTitle title="Velora performance — measured, not claimed" />
+      <PageTitle title="Velora performance - measured, not claimed" />
       <section className={section} aria-labelledby="performance-title">
         <SectionHead
           eyebrow="Performance"
-          lede={<>These are the numbers from Velora's own 0.2.0 work, and they're the only ones on this site. The heavy panels — editor, terminal, Markdown, browser — all load lazily, so startup doesn't pay for what you never open, and the core does its reading on Tauri's async runtime so the window never freezes while a large project is read.</>}
+          lede={<>These are the numbers from Velora's own 0.2.0 work, and they're the only ones on this site. The heavy panels - editor, terminal, Markdown, browser - all load lazily, so startup doesn't pay for what you never open, and the core does its reading on Tauri's async runtime so the window never freezes while a large project is read.</>}
         >
           <span id="performance-title">Measured,<br /><em>not claimed.</em></span>
         </SectionHead>

@@ -5,7 +5,7 @@ name: Release Velora for Windows
 # separate branch, and merging that branch into main is the release
 # signal. The moment code lands on main, this workflow tests it, builds
 # the Windows installers, and puts them on the GitHub Release for the
-# app's version — replacing the old installer of the same name. The
+# app's version - replacing the old installer of the same name. The
 # website reads GitHub's latest release, so its download button finds
 # the new file by itself.
 #
@@ -40,7 +40,7 @@ concurrency:
 
 jobs:
   # Tests gate the installer. Nothing gets published from code that
-  # failed its own checks — a missing installer is better than a broken
+  # failed its own checks - a missing installer is better than a broken
   # one wearing a version number.
   test:
     name: Test before publishing
@@ -121,7 +121,7 @@ jobs:
 
       # Tauri's bundle targets produce the NSIS setup .exe and the .msi
       # under src-tauri/target/release/bundle/, named like
-      # Velora_0.4.0_x64-setup.exe — exactly what the website looks for.
+      # Velora_0.4.0_x64-setup.exe - exactly what the website looks for.
       - name: Build Velora
         run: npm run tauri build
 
@@ -151,14 +151,14 @@ jobs:
           } else {
             # Same version, new code. That can be exactly what Adil wants
             # (a rebuilt installer), but it can also mean the version
-            # wasn't bumped — so say it plainly in the run summary
+            # wasn't bumped - so say it plainly in the run summary
             # instead of failing him unexpectedly.
             $existing = gh release view $env:TAG --json assets --jq '.assets[].name'
             if ($existing) {
               "### Installer replaced under $($env:TAG)" >> $env:GITHUB_STEP_SUMMARY
               "" >> $env:GITHUB_STEP_SUMMARY
               "This merge didn't bump the version, so the new installer replaces the old one on the **$($env:TAG)** release. If this merge deserved its own version number, bump package.json, tauri.conf.json and Cargo.toml together and merge again." >> $env:GITHUB_STEP_SUMMARY
-              Write-Host "::warning::Replacing installers on $env:TAG — the version wasn't bumped in this merge."
+              Write-Host "::warning::Replacing installers on $env:TAG - the version wasn't bumped in this merge."
             }
           }
 

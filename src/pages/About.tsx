@@ -12,10 +12,10 @@ const DOCS: [string, string, string][] = [
 export function About() {
   return (
     <div className="mx-auto max-w-page px-6 pt-[clamp(64px,9vw,110px)] pb-[clamp(90px,11vw,150px)]">
-      <PageTitle title="Velora is open source — ARQYON Tech, MIT, and how it's built" />
+      <PageTitle title="Velora is open source - ARQYON Tech, MIT, and how it's built" />
       <PageHead
         eyebrow="Open source"
-        lede={<>Velora is a personal IDE that happens to be public. It's MIT licensed — use it, fork it, learn from it, build on it — and the code is the real thing: a Rust core with tests, Zod at every boundary, and nothing in the interface drawn to look finished before it is.</>}
+        lede={<>Velora is a personal IDE that happens to be public. It's MIT licensed - use it, fork it, learn from it, build on it - and the code is the real thing: a Rust core with tests, Zod at every boundary, and nothing in the interface drawn to look finished before it is.</>}
       >
         MIT, and<br /><em>meant sincerely.</em>
       </PageHead>
@@ -25,8 +25,8 @@ export function About() {
           <h2 className="display text-[clamp(28px,3.6vw,40px)] leading-[1.12]">One person, <em>a clear rule.</em></h2>
           <p className="mt-5 text-ink-2">
             <strong className="text-ink">Syed Adil Hassan</strong> is the founder of{' '}
-            <strong className="text-ink">ARQYON Tech</strong> — engineering intelligent, secure and
-            scalable digital solutions — and Velora is his: the idea, the direction, and every product
+            <strong className="text-ink">ARQYON Tech</strong> - engineering intelligent, secure and
+            scalable digital solutions - and Velora is his: the idea, the direction, and every product
             decision. An original design that refuses to copy VS Code, a Rust core where speed matters,
             VS Code-style file creation, the terminal, run-current-file, working Git, previews. He's the
             repository owner, the release publisher, and the person who tests it on Windows, which is
@@ -69,8 +69,8 @@ export function About() {
           <ul className="mt-5 grid gap-4 text-[15.5px] text-ink-2">
             <li>
               <strong className="text-ink">Hassan Bro (Muse, by Meta)</strong> designed and implemented
-              v0.0.1 and v0.2.0 under Adil's direction — the studio-canvas interface, the Rust core,
-              terminal, Git, previews, performance work, tests and documentation — and studied VS Code
+              v0.0.1 and v0.2.0 under Adil's direction - the studio-canvas interface, the Rust core,
+              terminal, Git, previews, performance work, tests and documentation - and studied VS Code
               and RSCode to write the autosave and preview specification.
             </li>
             <li>
@@ -94,12 +94,12 @@ export function About() {
           <ul className="mt-5 grid gap-4 text-[15.5px] text-ink-2">
             <li>
               <a className="text-link" href="https://github.com/microsoft/vscode"><strong className="text-ink">Visual Studio Code</strong></a>{' '}
-              (Microsoft, MIT) — a decade of getting autosave, hot-exit backup, conflicts and preview
+              (Microsoft, MIT) - a decade of getting autosave, hot-exit backup, conflicts and preview
               scroll sync right. Velora's editor engine is Monaco, which comes from this project.
             </li>
             <li>
               <a className="text-link" href="https://github.com/rokartur/rscode"><strong className="text-ink">RSCode</strong></a>{' '}
-              (Artur Rok, Apache-2.0) — proof that those behaviours work in a Rust-native editor, and an
+              (Artur Rok, Apache-2.0) - proof that those behaviours work in a Rust-native editor, and an
               honest lesson in what extension compatibility really costs.
             </li>
           </ul>
@@ -119,11 +119,11 @@ export function About() {
           <p>
             0.3.0's close handler was written carefully, because it had one job that mattered: when you
             click the X, flush the recovery copies first, then let the window go. Adil tried it that
-            night and reported the result in plain words — the app was not closing.
+            night and reported the result in plain words - the app was not closing.
           </p>
           <p>
             The handler wasn't wrong. It intercepted the X, it flushed the backups, and then it called
-            Tauri's <code>destroy()</code> — which the app's capability file had never granted. Tauri's{' '}
+            Tauri's <code>destroy()</code> - which the app's capability file had never granted. Tauri's{' '}
             <code>core:default</code> doesn't include <code>core:window:allow-destroy</code>, so the call
             was silently denied. Worse, the code set its "closing" flag <em>before</em> the doomed call,
             so every later click returned early. Velora had protected the work perfectly and then refused
@@ -133,7 +133,7 @@ export function About() {
             The fix was small: grant the capability with a note explaining why, share one close helper
             between both paths, and make a failed destroy reset the flag and show an error instead of
             sticking forever. The same week, CI failed on Windows in a way that looked alarming and
-            wasn't — two preview tests panicked with a socket reset (error 10054) because the test server
+            wasn't - two preview tests panicked with a socket reset (error 10054) because the test server
             closed the connection rudely. Flaky socket-close, not a broken feature. Both stories are here
             because they're what building software actually looks like, and a project that only publishes
             its victories is asking you to trust a highlight reel.
@@ -145,13 +145,13 @@ export function About() {
         <Reveal as="article" className="glass-card px-[clamp(26px,4vw,42px)] py-[clamp(30px,4vw,40px)]">
           <h2 className="font-display text-[27px] font-[540]">Contributing doesn't have to mean code</h2>
           <ol className="mt-5 grid list-decimal gap-3.5 pl-5 text-[15.5px] text-ink-2 marker:text-accent">
-            <li><strong className="text-ink">Report something real.</strong> A bug with steps to reproduce, a Windows quirk nobody else could test, a design detail that feels off — open an issue.</li>
+            <li><strong className="text-ink">Report something real.</strong> A bug with steps to reproduce, a Windows quirk nobody else could test, a design detail that feels off - open an issue.</li>
             <li><strong className="text-ink">Fix or build something.</strong> Fork, keep the change focused, open a pull request. Match what's there: Rust validates its inputs, Zod validates everything crossing into the interface, heavy panels load lazily, and anything unimplemented is labelled coming instead of faked.</li>
             <li><strong className="text-ink">Prove it.</strong> The build, <code>cargo check</code>, clippy with <code>-D warnings</code> and <code>cargo test</code> should pass, and new core behaviour deserves a test.</li>
             <li><strong className="text-ink">Add yourself</strong> to the contributors page in the same pull request, with a line about what you did.</li>
           </ol>
           <p className="mt-5 text-[15.5px] text-ink-2">
-            Commits stay clean and meaningful — one per completed piece of work, written so the next person
+            Commits stay clean and meaningful - one per completed piece of work, written so the next person
             understands why, not just what. And if you've contributed and your name isn't on the page,
             that's an oversight, not a decision.
           </p>
@@ -162,7 +162,7 @@ export function About() {
             The core's rules are written down in the <Link className="text-link" to="/guide#core">guide</Link> and
             enforced in Rust: paths must resolve inside the open project, work is bounded, Git runs with
             explicit arguments, the preview server is loopback-only with a token in every URL. The known
-            limitation is on the record too — the content security policy is still Tauri's scaffold
+            limitation is on the record too - the content security policy is still Tauri's scaffold
             default, worth tightening before wider distribution.
           </p>
           <p className="mt-4 text-[15.5px] text-ink-2">

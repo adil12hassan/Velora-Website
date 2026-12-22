@@ -4,8 +4,8 @@ import Lenis from 'lenis';
 import { REPO_URL, pickInstallers } from '../lib/github';
 import { useReleases } from '../lib/releases';
 
-/* Lenis, kept gentle. The point is the app's calm — a page that glides
-   a little and settles — not a page that performs. Three rules:
+/* Lenis, kept gentle. The point is the app's calm - a page that glides
+   a little and settles - not a page that performs. Three rules:
    reduced motion means no smooth scroll at all, a route change lands
    at the top, and a hash lands on its target with room for the nav. */
 
@@ -86,7 +86,7 @@ const NAV = [
 
 function Brand({ size = 30 }: { size?: number }) {
   return (
-    <Link to="/" className="inline-flex shrink-0 items-center gap-[11px] font-display text-[21px] font-[560] tracking-[0.01em] text-ink" aria-label="Velora — home">
+    <Link to="/" className="inline-flex shrink-0 items-center gap-[11px] font-display text-[21px] font-[560] tracking-[0.01em] text-ink" aria-label="Velora - home">
       <img src="/assets/velora.svg" alt="" width={size} height={size} className="block rounded-lg" />
       <span>Velora</span>
     </Link>
@@ -174,7 +174,7 @@ export function Layout() {
           <div>
             <Brand size={28} />
             <p className="mt-5 max-w-[420px] text-[15px] text-ink-2">
-              A quiet studio for code. Built by <strong>ARQYON Tech</strong> — engineering
+              A quiet studio for code. Built by <strong>ARQYON Tech</strong> - engineering
               intelligent, secure and scalable digital solutions.
             </p>
             <p className="mt-5 text-sm text-ink-3">

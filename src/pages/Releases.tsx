@@ -54,10 +54,10 @@ export function Releases() {
   const { latest, releases, live } = useReleases();
   return (
     <div className="mx-auto max-w-page px-6 pt-[clamp(64px,9vw,110px)] pb-[clamp(90px,11vw,150px)]">
-      <PageTitle title="Velora releases — notes, straight from GitHub" />
+      <PageTitle title="Velora releases - notes, straight from GitHub" />
       <PageHead
         eyebrow="Releases"
-        lede={<>This list isn't maintained by hand. It's read from the repository's releases when you open the site, so a new version shows up here — notes, date, installers and all — the moment it's published. {live ? null : 'GitHub hasn’t answered yet, so what follows is the last known list, kept honest rather than blank.'}</>}
+        lede={<>This list isn't maintained by hand. It's read from the repository's releases when you open the site, so a new version shows up here - notes, date, installers and all - the moment it's published. {live ? null : 'GitHub hasn’t answered yet, so what follows is the last known list, kept honest rather than blank.'}</>}
       >
         Straight from GitHub,<br /><em>notes and all.</em>
       </PageHead>

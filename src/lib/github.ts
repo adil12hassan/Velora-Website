@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------ */
-/*  The GitHub connection — the site's one data layer                  */
+/*  The GitHub connection - the site's one data layer                  */
 /*                                                                     */
 /*  GitHub Releases is the single home for Velora's installer and     */
 /*  release notes. This module reads it, so the download buttons,     */
@@ -10,7 +10,7 @@
 /*  30-minute localStorage cache, a stale fallback when GitHub can't  */
 /*  be reached, and the same installer picking. The one real upgrade  */
 /*  is Zod at the boundary, the way Velora itself validates every     */
-/*  response its Rust core sends — GitHub is an external system too,  */
+/*  response its Rust core sends - GitHub is an external system too,  */
 /*  so its shape gets checked before the page trusts it.              */
 /* ------------------------------------------------------------------ */
 
@@ -20,12 +20,16 @@ export const REPO = 'adil12hassan/velora-ide';
 export const REPO_URL = `https://github.com/${REPO}`;
 const API = `https://api.github.com/repos/${REPO}`;
 const CACHE_KEY = 'velora:github-releases:v2';
+<<<<<<< HEAD
 const CACHE_MS = 2 * 60 * 1000; // half an hour — kind to GitHub's unauthenticated limit
+=======
+const CACHE_MS = 30 * 60 * 1000; // half an hour - kind to GitHub's unauthenticated limit
+>>>>>>> 870d5e6 (fix: Fix AI hyphens)
 
 /* Schemas are deliberately defensive: fields GitHub may omit or null
    get honest defaults, unknown fields are dropped, and a release with
    no tag is no release at all. One malformed entry never sinks the
-   whole list — it's filtered out and the rest still render. */
+   whole list - it's filtered out and the rest still render. */
 
 const AssetSchema = z.object({
   name: z.string(),
@@ -33,7 +37,7 @@ const AssetSchema = z.object({
   browser_download_url: z.string(),
   /* GitHub has started attaching a "sha256:…" digest to release assets.
      It isn't on every asset yet, so the site shows a checksum only when
-     this field really arrives — never a placeholder. */
+     this field really arrives - never a placeholder. */
   digest: z.string().nullish().catch(undefined),
   download_count: z.number().nonnegative().optional().catch(undefined),
 });
@@ -90,7 +94,7 @@ export function tidyRelease(input: unknown): Release | null {
   };
 }
 
-/* The cached copy goes through the same validation as a live answer —
+/* The cached copy goes through the same validation as a live answer -
    localStorage is not a trusted source either. */
 const CachedSchema = z.object({
   at: z.number(),
@@ -110,7 +114,7 @@ function readCache(): { at: number; data: ReleaseData } | null {
       .filter((r): r is Release => r !== null);
     return { at: parsed.data.at, data: { latest, releases: releases.length ? releases : [latest] } };
   } catch {
-    return null; // private mode, disabled storage — not a problem
+    return null; // private mode, disabled storage - not a problem
   }
 }
 
@@ -161,7 +165,7 @@ export async function loadReleases(): Promise<ReleaseData | null> {
 /*                                                                     */
 /*  Real releases with real links and dates, checked against the API  */
 /*  in December 2026. This is what a visitor sees for the first       */
-/*  moment, and for the whole visit if GitHub can't be reached — so   */
+/*  moment, and for the whole visit if GitHub can't be reached - so   */
 /*  the site never goes blank and never guesses. Refresh it once in   */
 /*  a while if the latest version moves a long way past v0.3.0.       */
 /* ------------------------------------------------------------------ */
@@ -174,7 +178,7 @@ export const FALLBACK: ReleaseData = (() => {
       html_url: `${REPO_URL}/releases/tag/v0.3.0`,
       published_at: '2026-12-21T19:39:56Z',
       prerelease: false,
-      body: "Velora's third release, and the one where it learned to protect your work. Crash recovery that doesn't ask permission, guarded autosave, atomic saves, and a real choice when a file changes underneath you. Previews grew up in the same round — Markdown syncs by line, HTML reloads in place — and the full notes live on GitHub.",
+      body: "Velora's third release, and the one where it learned to protect your work. Crash recovery that doesn't ask permission, guarded autosave, atomic saves, and a real choice when a file changes underneath you. Previews grew up in the same round - Markdown syncs by line, HTML reloads in place - and the full notes live on GitHub.",
       assets: [],
     },
     {
@@ -183,7 +187,7 @@ export const FALLBACK: ReleaseData = (() => {
       html_url: `${REPO_URL}/releases/tag/v0.2.0`,
       published_at: '2026-12-21T17:38:17Z',
       prerelease: false,
-      body: "Velora's second release. The first proved the design; this one makes the studio do real work — a real ConPTY terminal, F5 run-current-file, Git that acts, Markdown and HTML previews, an in-app browser, and the measured speed work. The full notes live on GitHub.",
+      body: "Velora's second release. The first proved the design; this one makes the studio do real work - a real ConPTY terminal, F5 run-current-file, Git that acts, Markdown and HTML previews, an in-app browser, and the measured speed work. The full notes live on GitHub.",
       assets: [],
     },
     {
@@ -275,7 +279,7 @@ export function releaseTitle(release: Release): string {
   const stripped = release.name
     .replace(/^Velora\s+/i, '')
     .replace(
-      new RegExp(`^${release.tag_name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*[-—–:]\\s*`),
+      new RegExp(`^${release.tag_name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*[--–:]\\s*`),
       '',
     )
     .trim();

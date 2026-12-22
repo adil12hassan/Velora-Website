@@ -8,7 +8,7 @@ const PLATFORMS = [
     name: 'Windows',
     state: 'Available now',
     now: true,
-    body: "Where Velora lives and where it's tested — Windows 11, PowerShell, WebView2 already on the machine.",
+    body: "Where Velora lives and where it's tested - Windows 11, PowerShell, WebView2 already on the machine.",
   },
   {
     name: 'Linux',
@@ -20,13 +20,13 @@ const PLATFORMS = [
     name: 'macOS',
     state: 'When it can carry the cost',
     now: false,
-    body: "Signing a Mac app means an Apple Developer membership, every year. macOS arrives when the project earns enough to carry it — that's the whole reason, and it's enough of one.",
+    body: "Signing a Mac app means an Apple Developer membership, every year. macOS arrives when the project earns enough to carry it - that's the whole reason, and it's enough of one.",
   },
 ];
 
 const PREREQS: [string, React.ReactNode][] = [
   ['Node.js 22 or newer', <a className="text-link" href="https://nodejs.org">nodejs.org</a>],
-  ['Rust, MSVC toolchain', <>from <a className="text-link" href="https://rustup.rs">rustup.rs</a> — accept the default</>],
+  ['Rust, MSVC toolchain', <>from <a className="text-link" href="https://rustup.rs">rustup.rs</a> - accept the default</>],
   ['Microsoft C++ Build Tools', 'the “Desktop development with C++” workload'],
   ['WebView2', 'already present on Windows 11'],
   ['Git on your PATH', 'if you want the Git card to have anything to say'],
@@ -41,10 +41,10 @@ export function Download() {
 
   return (
     <div className="mx-auto max-w-page px-6 pt-[clamp(64px,9vw,110px)] pb-[clamp(90px,11vw,150px)]">
-      <PageTitle title="Download Velora — Windows first" />
+      <PageTitle title="Download Velora - Windows first" />
       <PageHead
         eyebrow="Download"
-        lede={<>Velora is built by one person, so platforms arrive in an order rather than all at once. This page reads GitHub Releases directly, which means the version below is always the current one — nobody has to remember to update a website.</>}
+        lede={<>Velora is built by one person, so platforms arrive in an order rather than all at once. This page reads GitHub Releases directly, which means the version below is always the current one - nobody has to remember to update a website.</>}
       >
         Windows first.<br /><em>Honestly sequenced.</em>
       </PageHead>
@@ -69,7 +69,7 @@ export function Download() {
             <>
               <h2 className="display mt-4 mb-4 text-[clamp(30px,4vw,42px)] leading-[1.12]">The Windows installer is coming to this page</h2>
               <p className="text-ink-2">
-                {latest.tag_name} — <em>{releaseTitle(latest)}</em> — is published and real, but its
+                {latest.tag_name} - <em>{releaseTitle(latest)}</em> - is published and real, but its
                 installer hasn't been attached to the release yet, so this page won't pretend a
                 download button exists. It reads GitHub Releases directly: the moment the installer
                 lands there, the button appears right here, with its size, and nobody has to edit the
@@ -155,7 +155,7 @@ export function Download() {
           </p>
           <p className="mt-[18px] text-sm text-ink-3">
             The first run compiles the Rust core and Tauri itself, so give it a few minutes and let it
-            finish — it isn't stuck. One honest caveat: a copy you install yourself won't auto-update
+            finish - it isn't stuck. One honest caveat: a copy you install yourself won't auto-update
             after later pushes. Pulling and rebuilding is the update, for now.
           </p>
         </Reveal>
@@ -172,7 +172,7 @@ export function Download() {
           </ul>
           <p className="mt-[18px] text-sm text-ink-3">
             Something looks off? <a className="text-link" href="https://tauri.app/start/prerequisites/">Tauri's prerequisite page</a> is the reference.
-            Just want to see the interface? <code>npm run dev</code> serves it in a browser — the design
+            Just want to see the interface? <code>npm run dev</code> serves it in a browser - the design
             is all there, and Velora tells you plainly that real folders need the Rust core.
           </p>
         </Reveal>
@@ -184,7 +184,7 @@ export function Download() {
           <p className="text-[15.5px] text-ink-2">
             Tauri's Windows build makes both from the same app, so this is a question about your
             machine, not about Velora. The <strong className="text-ink">NSIS setup .exe</strong> is
-            what most people want: double-click, follow a short wizard, done — which is why this page
+            what most people want: double-click, follow a short wizard, done - which is why this page
             leads with it whenever both exist.
           </p>
           <p className="mt-4 text-[15.5px] text-ink-2">
@@ -199,7 +199,7 @@ export function Download() {
           <ul className="grid gap-3 text-[15.5px] text-ink-2">
             <li><strong className="text-ink">Windows 11</strong> is where it's developed and tested, with PowerShell as the default shell.</li>
             <li><strong className="text-ink">No account, no telemetry.</strong> The editor engine, language workers and all three typefaces ship inside the app, so it works fully offline.</li>
-            <li><strong className="text-ink">Git on your PATH</strong>, only if you want the Git card — Velora runs your system Git rather than bundling its own.</li>
+            <li><strong className="text-ink">Git on your PATH</strong>, only if you want the Git card - Velora runs your system Git rather than bundling its own.</li>
             <li><strong className="text-ink">Your toolchains stay yours.</strong> F5 checks that Node, Python, Rust or the rest are really installed before it runs anything, and says so when they aren't.</li>
           </ul>
           <p className="mt-5 text-sm text-ink-3">

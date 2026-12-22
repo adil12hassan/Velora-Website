@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import { FALLBACK, loadReleases, type ReleaseData } from './github';
 
 /* One fetch for the whole site. The provider starts from the honest
-   static fallback — so the first paint already tells the truth — then
+   static fallback - so the first paint already tells the truth - then
    swaps in GitHub's answer (or the cache's) when it arrives. Pages
    never refetch on navigation, and a failed request simply leaves the
    fallback standing. */

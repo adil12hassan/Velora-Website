@@ -4,7 +4,7 @@ import { PageTitle, Reveal } from '../components/ui';
 export function NotFound() {
   return (
     <section className="mx-auto flex min-h-[68vh] max-w-[760px] flex-col items-center justify-center px-6 py-24 text-center">
-      <PageTitle title="Nothing floats here — Velora" />
+      <PageTitle title="Nothing floats here - Velora" />
       <Reveal>
         <img src="/assets/velora.svg" alt="" width="64" height="64" className="mx-auto rounded-2xl shadow-float" />
         <p className="eyebrow mt-10">404</p>
@@ -12,7 +12,7 @@ export function NotFound() {
           Nothing floats<br /><em>here.</em>
         </h1>
         <p className="mx-auto mt-6 max-w-[480px] text-ink-2">
-          The canvas is real, but this particular card isn't — the page you're after may have moved,
+          The canvas is real, but this particular card isn't - the page you're after may have moved,
           or it may be one of those things Velora honestly labels <em>coming</em>.
         </p>
         <div className="mt-10 flex flex-wrap justify-center gap-3.5">

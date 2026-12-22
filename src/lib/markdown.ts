@@ -4,7 +4,7 @@
 /*  Ported from the plain-HTML site's app.js. Everything is escaped   */
 /*  first, and only then do we recognise a short list of Markdown     */
 /*  shapes. Raw HTML in a release body can therefore never reach the  */
-/*  page as HTML — it arrives as text, which is exactly what it       */
+/*  page as HTML - it arrives as text, which is exactly what it       */
 /*  should be. That escape-first order is the security argument for   */
 /*  the one dangerouslySetInnerHTML on this site; don't reorder it.   */
 /* ------------------------------------------------------------------ */

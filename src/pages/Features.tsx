@@ -5,11 +5,11 @@ import { PageTitle, Reveal, SectionHead } from '../components/ui';
 export function Features() {
   return (
     <>
-      <PageTitle title="Velora features — terminal, F5, Git, previews and crash recovery" />
+      <PageTitle title="Velora features - terminal, F5, Git, previews and crash recovery" />
       <section className={section} aria-labelledby="features-title">
         <SectionHead
           eyebrow="What works today"
-          lede={<>Everything below is real, and it's been used to build real things. Anything that isn't built yet is labelled <em>coming</em> — in the app, and here — rather than drawn as if it works. The <Link className="text-link" to="/guide">guide</Link> walks through each piece properly.</>}
+          lede={<>Everything below is real, and it's been used to build real things. Anything that isn't built yet is labelled <em>coming</em> - in the app, and here - rather than drawn as if it works. The <Link className="text-link" to="/guide">guide</Link> walks through each piece properly.</>}
         >
           <span id="features-title">Calm on the surface.<br /><em>Serious underneath.</em></span>
         </SectionHead>
@@ -20,7 +20,7 @@ export function Features() {
               {keys(['Ctrl', '`'])}
               <h3 className="mt-3.5 mb-3 font-display text-[27px] font-[540]">A real terminal</h3>
               <p className={cardBody}>
-                A proper pseudo-terminal in Rust — ConPTY on Windows, PowerShell by default, your
+                A proper pseudo-terminal in Rust - ConPTY on Windows, PowerShell by default, your
                 project as the working directory. Sessions are pills, colours stay intact, and shells
                 keep running while the card is hidden. When a dev server prints its localhost address,
                 Velora offers to open it in the browser card.
@@ -37,7 +37,7 @@ export function Features() {
 
           <Feature tag={keys(['F5'])} title="Run the file in front of you" note="HTML doesn't run in a terminal, of course. It previews, in the app.">
             Velora saves first, checks the toolchain is really installed, then runs the right command
-            in the terminal — Node, a local <code>tsx</code> for TypeScript, Python, <code>cargo run</code>,
+            in the terminal - Node, a local <code>tsx</code> for TypeScript, Python, <code>cargo run</code>,
             Go, Java, PHP, PowerShell, and a simple single-file compile for C and C++.
           </Feature>
           <Feature tag={keys(['Ctrl', '⇧', 'F'])} title="Search, in Rust">
@@ -54,7 +54,7 @@ export function Features() {
                 Dirty buffers back themselves up about a second after you stop typing, whatever your
                 settings say, and Velora offers them back on the next launch. Saves are atomic, so a
                 crash mid-write can't truncate a file. And when a file changes on disk underneath you,
-                the save blocks and you get a choice — Compare, Overwrite or Revert — instead of a
+                the save blocks and you get a choice - Compare, Overwrite or Revert - instead of a
                 silent loss.
               </p>
               <p className="mt-4 text-[14.5px] text-ink-3">Autosave is guarded and off by default. Delay-based autosaves never reformat under your cursor.</p>
@@ -79,7 +79,7 @@ export function Features() {
           <Feature tag={tag('Git, properly')} title="Git that acts">
             Stage and unstage per file or all at once, discard with a confirmation, commit, switch and
             create branches, pull and push with Git's own output shown, and side-by-side diffs. It runs
-            your system Git with explicit arguments — never a shell string built from input.
+            your system Git with explicit arguments - never a shell string built from input.
           </Feature>
           <Feature tag={tag('Previews & browser')} title="See it without leaving">
             Markdown previews in Velora's own type, syncing with the source by line rather than by
@@ -95,7 +95,7 @@ export function Features() {
           </Feature>
           <Feature tag={tag('No account · no telemetry')} title="Quiet by construction">
             The editor engine, every language worker and all three typefaces ship inside Velora. The
-            only network requests it makes are ones you asked for — a page in the browser card, a badge
+            only network requests it makes are ones you asked for - a page in the browser card, a badge
             in a README, a <code>git pull</code>. React never touches the filesystem; every disk
             operation goes through a checked Rust command that keeps paths inside the open project.
           </Feature>

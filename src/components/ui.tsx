@@ -5,7 +5,7 @@ import { useReleases } from '../lib/releases';
 
 /* Reveal: one short rise when a piece first enters the room. With
    reduced motion (or no IntersectionObserver) everything is simply
-   already there — the CSS media query agrees, belt and braces. */
+   already there - the CSS media query agrees, belt and braces. */
 export function Reveal({
   children,
   className = '',
@@ -149,7 +149,7 @@ export function DownloadNote() {
       {primary ? (
         <>
           <strong className="font-semibold text-ink-2">
-            {latest.tag_name} — {releaseTitle(latest)}.
+            {latest.tag_name} - {releaseTitle(latest)}.
           </strong>{' '}
           Released {date}, straight from{' '}
           <a className="text-link" href={latest.html_url}>GitHub Releases</a>. Free and MIT
@@ -158,7 +158,7 @@ export function DownloadNote() {
       ) : (
         <>
           <strong className="font-semibold text-ink-2">
-            {latest.tag_name} — {releaseTitle(latest)}
+            {latest.tag_name} - {releaseTitle(latest)}
           </strong>{' '}
           is out{date ? ` (${date})` : ''}. The Windows installer is coming to this page: the
           moment it's attached to the{' '}

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { CodeBlock, PageHead, PageTitle, Reveal, SOURCE_COMMANDS } from '../components/ui';
 
 /* The guide is written from the repository's own README and the 0.3.0
-   release — nothing here is invented, and anything unbuilt carries the
+   release - nothing here is invented, and anything unbuilt carries the
    same "coming" label the app itself uses. */
 
 const TOC: [string, string][] = [
@@ -64,10 +64,10 @@ export function Guide() {
 
   return (
     <div className="mx-auto max-w-page px-6 pt-[clamp(64px,9vw,110px)] pb-[clamp(90px,11vw,150px)]">
-      <PageTitle title="Velora guide — the studio, piece by piece" />
+      <PageTitle title="Velora guide - the studio, piece by piece" />
       <PageHead
         eyebrow="Guide"
-        lede={<>Everything here describes Velora as it really is today, drawn from the repository's own documentation and the 0.3.0 release. When something isn't built yet, it says <em>coming</em> — the same rule the app follows.</>}
+        lede={<>Everything here describes Velora as it really is today, drawn from the repository's own documentation and the 0.3.0 release. When something isn't built yet, it says <em>coming</em> - the same rule the app follows.</>}
       >
         The studio,<br /><em>piece by piece.</em>
       </PageHead>
@@ -99,11 +99,11 @@ export function Guide() {
               <Link to="/download">download page</Link> will be offering it; otherwise the source
               build is four commands in PowerShell, and it gives you exactly the same app. You'll
               need Node.js 22 or newer, Rust with the MSVC toolchain, and Microsoft's C++ Build
-              Tools — WebView2 is already on Windows 11.
+              Tools - WebView2 is already on Windows 11.
             </p>
             <CodeBlock code={SOURCE_COMMANDS} />
             <p>
-              The first run compiles the Rust core and Tauri itself, so give it a few minutes — it
+              The first run compiles the Rust core and Tauri itself, so give it a few minutes - it
               isn't stuck. If you'd rather run Velora live and pull changes as they land,{' '}
               <code>npm run tauri dev</code> is the last command instead. One thing worth knowing:
               a dev executable expects the dev server, and an installed copy won't auto-update after
@@ -115,7 +115,7 @@ export function Guide() {
               getting into a project quickly. <strong>Open a project</strong> with the native folder
               picker (<kbd>Ctrl+O</kbd>) and the Rust core scans it, skipping <code>node_modules</code>,{' '}
               <code>.git</code>, <code>target</code>, <code>dist</code> and friends while honouring your
-              root <code>.gitignore</code>. Scans are bounded — 16 levels, 20,000 entries — and if a
+              root <code>.gitignore</code>. Scans are bounded - 16 levels, 20,000 entries - and if a
               project is large enough to hit a limit, Velora says the tree is partial rather than
               pretending it isn't.
             </p>
@@ -132,16 +132,16 @@ export function Guide() {
               One pill, centred at the top, and everything starts there. <kbd>Ctrl+K</kbd> opens the
               command palette, <kbd>Ctrl+P</kbd> opens a file by name, and <kbd>Tab</kbd> moves
               between the two without closing anything. Fuzzy matching favours file names and word
-              starts, so a few letters are usually enough — you rarely need the whole path.
+              starts, so a few letters are usually enough - you rarely need the whole path.
             </p>
             <p>
               The rest of the room arranges itself around that habit. The <strong>project card</strong>{' '}
               holds your tree, project search and Git behind one segmented control, and all three stay
               mounted, so a search survives a glance at the tree. Open files are{' '}
-              <strong>document pills</strong> rather than tabs — a coloured dot names the file family,
+              <strong>document pills</strong> rather than tabs - a coloured dot names the file family,
               an amber dot means unsaved, middle-click closes. The <strong>context card</strong>{' '}
               appears on the right only when it has something to say: real facts about the open file
-              and an outline — functions, types, classes, constants, Markdown headings, TOML sections —
+              and an outline - functions, types, classes, constants, Markdown headings, TOML sections -
               that highlights where your cursor sits and jumps when you click it. The{' '}
               <strong>dock</strong> sits centred at the bottom with a little light under whatever is open.
             </p>
@@ -173,15 +173,15 @@ export function Guide() {
 
           <Section id="editing" title="Editing & files">
             <p>
-              The editor is Monaco, offline, with its language workers inside the app — TypeScript,
+              The editor is Monaco, offline, with its language workers inside the app - TypeScript,
               JavaScript, Rust, Python, Go, Java, Kotlin, Swift, C, C++, C#, PHP, HTML, CSS, Markdown,
               JSON, TOML, YAML, SQL, PowerShell, Dockerfiles and more. Text files up to 5 MB open;
               beyond that Velora declines rather than struggling.
             </p>
             <p>
               Files work the VS Code way, because that part was worth keeping. New file and new folder
-              land <strong>inside whatever's selected</strong> in the tree — inside a selected folder,
-              beside a selected file — typed in place at the right indentation. Nested paths like{' '}
+              land <strong>inside whatever's selected</strong> in the tree - inside a selected folder,
+              beside a selected file - typed in place at the right indentation. Nested paths like{' '}
               <code>src/lib/util.ts</code> create their folders along the way. <kbd>F2</kbd> renames
               inline, delete asks for a real confirmation, and the right-click menu is glass like
               everything else.
@@ -196,7 +196,7 @@ export function Guide() {
 
           <Section id="terminal" title="Terminal & running code">
             <p>
-              <kbd>Ctrl+`</kbd> opens a real pseudo-terminal — ConPTY on Windows, PowerShell by
+              <kbd>Ctrl+`</kbd> opens a real pseudo-terminal - ConPTY on Windows, PowerShell by
               default, your project as the working directory. Sessions are pills, colours stay intact,
               and shells keep running while the card is hidden, so a dev server doesn't die because you
               wanted the editor back. When a server prints its localhost address, Velora offers to open
@@ -207,10 +207,10 @@ export function Guide() {
               really installed, and runs the right command in the terminal: Node, a local{' '}
               <code>tsx</code> or <code>ts-node</code> for TypeScript, Python, <code>cargo run</code> or
               a lone <code>rustc</code>, Go, Java, PHP, PowerShell, and a simple single-file compile for
-              C and C++. HTML doesn't run in a terminal, of course — it previews in the app instead.
+              C and C++. HTML doesn't run in a terminal, of course - it previews in the app instead.
             </p>
             <p>
-              Proper C++ configuration — include paths, build tasks, a debugger — is{' '}
+              Proper C++ configuration - include paths, build tasks, a debugger - is{' '}
               <span className="coming-badge">coming</span> and planned properly, because the single-file
               compile is honest about being exactly that.
             </p>
@@ -224,8 +224,8 @@ export function Guide() {
               side-by-side, so you can see what you're about to commit before you commit it.
             </p>
             <p>
-              Underneath, Velora runs <strong>your system Git</strong> with explicit arguments — never a
-              shell string built from input — with pathspecs validated and credential failures explained
+              Underneath, Velora runs <strong>your system Git</strong> with explicit arguments - never a
+              shell string built from input - with pathspecs validated and credential failures explained
               instead of hanging. That's why Git needs to be on your PATH: no Git, no Git card, and
               Velora says so.
             </p>
@@ -246,7 +246,7 @@ export function Guide() {
             </p>
             <p>
               <strong>HTML</strong> previews with its CSS, JavaScript and images, and reloads{' '}
-              <strong>in place</strong> on save — an injected live-reload rather than a remounted frame —
+              <strong>in place</strong> on save - an injected live-reload rather than a remounted frame -
               so your scroll position and page state survive the edit. Bounded request logs show what
               the preview server actually served, which settles most "why is this image missing"
               questions in seconds.
@@ -264,13 +264,13 @@ export function Guide() {
             <p>
               This was 0.3.0's whole point: closing Velora, crashing it, or editing a file someone else
               touched should never cost you work. The behaviour was studied from how VS Code and RSCode
-              do it — the behaviour, not the code — and implemented Velora's way.
+              do it - the behaviour, not the code - and implemented Velora's way.
             </p>
             <ul>
-              <li><strong>Hot-exit backup comes first, and it isn't optional.</strong> Dirty buffers back themselves up about a second after you stop typing, whatever your settings say. Close the window, lose power, crash — the next launch offers the work back exactly as you left it.</li>
+              <li><strong>Hot-exit backup comes first, and it isn't optional.</strong> Dirty buffers back themselves up about a second after you stop typing, whatever your settings say. Close the window, lose power, crash - the next launch offers the work back exactly as you left it.</li>
               <li><strong>Autosave is guarded and off by default.</strong> When you turn it on, delay-based autosaves never reformat under your cursor, because an editor that moves your code while you're reading it has misunderstood the job.</li>
               <li><strong>Saves are atomic.</strong> The core writes beside the file and replaces it, so a crash mid-write can't leave you with half a file. Original line endings are preserved.</li>
-              <li><strong>Conflicts get a choice, not a casualty.</strong> When a file changes on disk underneath you, the save blocks and you choose — Compare, Overwrite or Revert. Velora never resolves that one silently.</li>
+              <li><strong>Conflicts get a choice, not a casualty.</strong> When a file changes on disk underneath you, the save blocks and you choose - Compare, Overwrite or Revert. Velora never resolves that one silently.</li>
             </ul>
             <p>
               There's a true story attached to this feature, and it's on the{' '}
@@ -282,14 +282,14 @@ export function Guide() {
           <Section id="settings" title="Settings & themes">
             <p>
               <kbd>Ctrl+,</kbd> opens preferences, and every preference does something: light, accent,
-              code size, wrapping, line numbers, minimap, the context card. They persist immediately —
+              code size, wrapping, line numbers, minimap, the context card. They persist immediately -
               there's no Apply button, because there's nothing to apply them to later. 0.3.0 added
               zoom and a monochrome theme picker to the same room.
             </p>
             <p>
               Two lights carry the design. <em>Evening</em> is deep ink with aurora colour, the one this
               site wears. <em>Morning</em> is warm paper with soft colour, for daylight and for people
-              who simply prefer it. Four accents — Iris, Champagne, Jade and Rose — tint either light
+              who simply prefer it. Four accents - Iris, Champagne, Jade and Rose - tint either light
               without redesigning it.
             </p>
             <p>
@@ -306,14 +306,14 @@ export function Guide() {
               React never touches the filesystem. Scanning, reading and writing files, searching across a
               tree and asking Git where things stand all run natively in Rust, on Tauri's async runtime
               so the window never freezes while a large project is read. Velora doesn't even ship Tauri's
-              general filesystem plugin — the folder picker is the only plugin in the app, because every
+              general filesystem plugin - the folder picker is the only plugin in the app, because every
               disk operation should go through a checked command.
             </p>
             <ul>
               <li><strong>A path must resolve inside the open project.</strong> Targets are canonicalised before they're compared with the canonical root, so <code>..</code> and symlinks don't provide a way out. New files check their nearest existing ancestor before creating anything.</li>
               <li><strong>Work is bounded.</strong> Scans stop at 16 levels and 20,000 entries, search reads text up to 1 MB and returns at most 500 matches, the editor opens text up to 5 MB. Symlinks are skipped outright, since they're how scans loop forever.</li>
               <li><strong>Boundaries are validated on both sides.</strong> Rust validates its inputs; the interface parses every IPC response and every stored preference with Zod before trusting it. This website does the same with GitHub's answers, for the same reason.</li>
-              <li><strong>No account, no telemetry.</strong> The only network requests Velora makes are ones you asked for — a page in the browser card, a badge in a README, a <code>git pull</code>.</li>
+              <li><strong>No account, no telemetry.</strong> The only network requests Velora makes are ones you asked for - a page in the browser card, a badge in a README, a <code>git pull</code>.</li>
             </ul>
             <p>
               One limitation stays on the record rather than in a footnote: the content security policy
@@ -325,7 +325,7 @@ export function Guide() {
 
           <Section id="coming" title="Coming, honestly">
             <p>
-              Extensions are the next big step — Velora's own small API, because studying RSCode showed
+              Extensions are the next big step - Velora's own small API, because studying RSCode showed
               exactly what reusing another editor's extension host costs, and it isn't worth it. Proper
               C++ configuration travels with that round.
             </p>
@@ -333,7 +333,7 @@ export function Guide() {
               <li>Language servers, for real diagnostics and go-to-definition</li>
               <li>GitHub sign-in and pull requests</li>
               <li>File watching, so the tree refreshes itself</li>
-              <li>Split editing — two sheets on the canvas</li>
+              <li>Split editing - two sheets on the canvas</li>
               <li>Find-and-replace across a project</li>
             </ul>
             <p>

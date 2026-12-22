@@ -39,7 +39,7 @@ export const tag = (text: string) => (
 );
 
 export const COMING: [string, string][] = [
-  ['Extensions', "Velora's own small API — reusing another editor's extension host costs more than it's worth"],
+  ['Extensions', "Velora's own small API - reusing another editor's extension host costs more than it's worth"],
   ['Language servers', 'real diagnostics and go-to-definition'],
   ['Proper C++ configuration', 'include paths, build tasks, a debugger'],
   ['Split editing', 'two sheets on the canvas'],

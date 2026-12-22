@@ -4,11 +4,11 @@ import { PageTitle, Reveal, SectionHead } from '../components/ui';
 export function Design() {
   return (
     <>
-      <PageTitle title="Velora's design — a studio canvas, not a window full of bars" />
+      <PageTitle title="Velora's design - a studio canvas, not a window full of bars" />
       <section className={section} aria-labelledby="design-title">
         <SectionHead
           eyebrow="The design"
-          lede={<>You won't find an activity bar glued to the left edge, a strip of square tabs across the top, or a thin blue status bar along the bottom, because none of those things had to exist. Instead, a deep, quiet backdrop is lit by slow aurora colour — iris, rose, jade, a little champagne — with a fine grain over it so the room never feels printed. Everything you work with floats on that canvas.</>}
+          lede={<>You won't find an activity bar glued to the left edge, a strip of square tabs across the top, or a thin blue status bar along the bottom, because none of those things had to exist. Instead, a deep, quiet backdrop is lit by slow aurora colour - iris, rose, jade, a little champagne - with a fine grain over it so the room never feels printed. Everything you work with floats on that canvas.</>}
         >
           <span id="design-title">Nothing was borrowed,<br /><em>so nothing had to stay.</em></span>
         </SectionHead>
@@ -27,7 +27,7 @@ export function Design() {
               </div>
             }
           >
-            One pill, centred at the top. Files and commands both start here — <kbd>Ctrl+K</kbd> for
+            One pill, centred at the top. Files and commands both start here - <kbd>Ctrl+K</kbd> for
             commands, <kbd>Ctrl+P</kbd> for files, <kbd>Tab</kbd> to move between them. A few letters
             are usually enough.
           </Piece>
@@ -77,7 +77,7 @@ export function Design() {
               </div>
             }
           >
-            Code sits on a sheet laid over the canvas — mostly opaque, so text always has even
+            Code sits on a sheet laid over the canvas - mostly opaque, so text always has even
             ground under it. The editor's background matches the sheet exactly, so there's no seam
             where editing begins.
           </Piece>
@@ -128,8 +128,8 @@ export function Design() {
           <div><p className="text-[30px] leading-[1.15] font-[560] tracking-[-0.02em] whitespace-nowrap">Inter</p><p className="mt-2 text-[13px] text-ink-3">The interface, at reading size</p></div>
           <div><p className="pt-[5px] font-mono text-[22px] leading-[1.15] whitespace-nowrap">JetBrains Mono</p><p className="mt-2 text-[13px] text-ink-3">Code, with ligatures on</p></div>
           <p className="max-w-[420px] justify-self-end text-[15px] text-ink-2 max-[1080px]:col-span-full max-[1080px]:max-w-[640px] max-[1080px]:justify-self-start">
-            Two lights — <em>Evening</em>, deep ink with aurora colour, and <em>Morning</em>, warm
-            paper with soft colour — plus four accents: Iris, Champagne, Jade and Rose. Motion is
+            Two lights - <em>Evening</em>, deep ink with aurora colour, and <em>Morning</em>, warm
+            paper with soft colour - plus four accents: Iris, Champagne, Jade and Rose. Motion is
             short and physical, and it respects <code>prefers-reduced-motion</code>. This site does too.
           </p>
         </Reveal>
