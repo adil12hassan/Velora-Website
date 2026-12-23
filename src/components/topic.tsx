@@ -39,12 +39,12 @@ export const tag = (text: string) => (
 );
 
 export const COMING: [string, string][] = [
-  ['Extensions', "Velora's own small API - reusing another editor's extension host costs more than it's worth"],
-  ['Language servers', 'real diagnostics and go-to-definition'],
+  ['Code extensions', "declarative extensions ship today; code will run in a separate process behind Velora's own small, versioned API"],
+  ['Language servers', 'real diagnostics and go-to-definition - Problems today is open-file markers plus Check project, not a language server'],
   ['Proper C++ configuration', 'include paths, build tasks, a debugger'],
   ['Split editing', 'two sheets on the canvas'],
   ['File watching', 'the tree refreshes itself'],
-  ['Project-wide replace', 'search already knows where everything is'],
+  ['Pull requests and issues', 'inside Velora, built on GitHub sign-in'],
 ];
 
 export function Stat({ value, unit, title, before, after, width, label, children }: {
