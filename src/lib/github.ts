@@ -7,8 +7,8 @@
 /*  release is published. Nobody edits this site to ship a version.   */
 /*                                                                     */
 /*  Ported from the plain-HTML site's app.js, behaviour intact: a     */
-/*  two-minute localStorage cache, a stale fallback when GitHub can't */
-/*  be reached, and the same installer picking. The one real upgrade  */
+/*  localStorage cache, a stale fallback when GitHub can't be         */
+/*  reached, and the same installer picking. The one real upgrade     */
 /*  is Zod at the boundary, the way Velora itself validates every     */
 /*  response its Rust core sends - GitHub is an external system too,  */
 /*  so its shape gets checked before the page trusts it.              */
@@ -19,8 +19,19 @@ import { z } from 'zod';
 export const REPO = 'adil12hassan/velora-ide';
 export const REPO_URL = `https://github.com/${REPO}`;
 const API = `https://api.github.com/repos/${REPO}`;
-const CACHE_KEY = 'velora:github-releases:v2';
-const CACHE_MS = 2 * 60 * 1000; // two minutes - a fresh release shows up quickly
+const CACHE_KEY = 'velora:github-releases:v3';
+/* GitHub allows 60 unauthenticated API requests per hour per IP, and
+   many visitors share one IP behind an ISP's NAT - Adil hit that limit
+   on 23 Dec 2026 after a two-minute refresh shipped. So this layer is
+   deliberately frugal: one request per check (the list alone, latest
+   is derived from it), a fifteen-minute cache, conditional requests
+   with the stored ETag (a 304 does not count against the limit), and
+   a persisted backoff when GitHub says the limit is spent. No token
+   ever ships in the frontend to raise the limit - that would hand
+   every visitor a credential. */
+const CACHE_MS = 15 * 60 * 1000; // fifteen minutes between routine checks
+const MIN_FETCH_GAP_MS = 5 * 60 * 1000; // even a forced check waits this long
+const DEFAULT_BACKOFF_MS = 15 * 60 * 1000; // when GitHub gives no reset time
 
 /* Schemas are deliberately defensive: fields GitHub may omit or null
    get honest defaults, unknown fields are dropped, and a release with
@@ -94,10 +105,19 @@ export function tidyRelease(input: unknown): Release | null {
    localStorage is not a trusted source either. */
 const CachedSchema = z.object({
   at: z.number(),
+  etag: z.string().nullish().catch(undefined),
+  backoffUntil: z.number().catch(0),
   data: z.object({ latest: z.unknown(), releases: z.array(z.unknown()) }),
 });
 
-function readCache(): { at: number; data: ReleaseData } | null {
+interface CacheEntry {
+  at: number;
+  etag?: string;
+  backoffUntil: number;
+  data: ReleaseData;
+}
+
+function readCache(): CacheEntry | null {
   try {
     const raw = window.localStorage.getItem(CACHE_KEY);
     if (!raw) return null;
@@ -108,55 +128,104 @@ function readCache(): { at: number; data: ReleaseData } | null {
     const releases = parsed.data.data.releases
       .map(tidyRelease)
       .filter((r): r is Release => r !== null);
-    return { at: parsed.data.at, data: { latest, releases: releases.length ? releases : [latest] } };
+    return {
+      at: parsed.data.at,
+      etag: parsed.data.etag ?? undefined,
+      backoffUntil: parsed.data.backoffUntil,
+      data: { latest, releases: releases.length ? releases : [latest] },
+    };
   } catch {
     return null; // private mode, disabled storage - not a problem
   }
 }
 
-function writeCache(data: ReleaseData): void {
+function writeCache(entry: CacheEntry): void {
   try {
-    window.localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), data }));
+    window.localStorage.setItem(CACHE_KEY, JSON.stringify(entry));
   } catch {
     /* the page works just as well without it */
   }
 }
 
-async function fetchJson(url: string): Promise<unknown> {
-  const response = await fetch(url, {
-    headers: { Accept: 'application/vnd.github+json' },
-    cache: 'no-store',
-  });
-  if (!response.ok) throw new Error(`GitHub answered ${response.status}`);
-  return response.json() as Promise<unknown>;
+/* When this tab last actually asked GitHub, so focus and visibility
+   events cannot turn into a request storm. */
+let lastFetchAt = 0;
+
+type FetchOutcome =
+  | { kind: 'ok'; body: unknown; etag?: string }
+  | { kind: 'not-modified' }
+  | { kind: 'rate-limited'; until: number }
+  | { kind: 'failed' };
+
+async function fetchReleases(etag?: string): Promise<FetchOutcome> {
+  const headers: Record<string, string> = { Accept: 'application/vnd.github+json' };
+  if (etag) headers['If-None-Match'] = etag;
+  let response: Response;
+  try {
+    /* 'no-cache' revalidates instead of trusting a stored copy, but
+       still lets the browser and GitHub answer 304 - unlike the old
+       'no-store', which forced a full, rate-limit-counted download
+       every single time. */
+    response = await fetch(`${API}/releases?per_page=30`, { headers, cache: 'no-cache' });
+  } catch {
+    return { kind: 'failed' };
+  }
+  if (response.status === 304) return { kind: 'not-modified' };
+  if (response.status === 403 || response.status === 429) {
+    const retryAfter = Number(response.headers.get('retry-after'));
+    const reset = Number(response.headers.get('x-ratelimit-reset'));
+    const until =
+      retryAfter > 0
+        ? Date.now() + retryAfter * 1000
+        : reset > 0
+          ? reset * 1000
+          : Date.now() + DEFAULT_BACKOFF_MS;
+    return { kind: 'rate-limited', until };
+  }
+  if (!response.ok) return { kind: 'failed' };
+  try {
+    return {
+      kind: 'ok',
+      body: (await response.json()) as unknown,
+      etag: response.headers.get('etag') ?? undefined,
+    };
+  } catch {
+    return { kind: 'failed' };
+  }
 }
 
 export async function loadReleases(force = false): Promise<ReleaseData | null> {
   const cached = readCache();
-  if (!force && cached && Date.now() - cached.at < CACHE_MS) return cached.data;
+  const now = Date.now();
+  if (cached && now < cached.backoffUntil) return cached.data; // GitHub said wait
+  if (!force && cached && now - cached.at < CACHE_MS) return cached.data;
+  if (now - lastFetchAt < MIN_FETCH_GAP_MS) return cached?.data ?? null;
+  lastFetchAt = now;
 
-  try {
-    const [latestResult, listResult] = await Promise.allSettled([
-      fetchJson(`${API}/releases/latest`),
-      fetchJson(`${API}/releases?per_page=100`),
-    ]);
-    let latest = latestResult.status === 'fulfilled' ? tidyRelease(latestResult.value) : null;
-    let releases =
-      listResult.status === 'fulfilled' && Array.isArray(listResult.value)
-        ? listResult.value.map(tidyRelease).filter((r): r is Release => r !== null)
-        : [];
-
-    /* Either answer on its own is enough to render something true. */
-    if (!latest && releases.length) latest = releases[0] ?? null;
-    if (!releases.length && latest) releases = [latest];
-    if (!latest) return cached?.data ?? null; // yesterday's answer beats no answer
-
-    const data = { latest, releases };
-    writeCache(data);
-    return data;
-  } catch {
-    return cached?.data ?? null;
+  /* One request, not two: the list's first non-prerelease entry is
+     what /releases/latest would have said. */
+  const outcome = await fetchReleases(cached?.etag);
+  if (outcome.kind === 'not-modified' && cached) {
+    writeCache({ ...cached, at: now }); // still true, freshly confirmed
+    return cached.data;
   }
+  if (outcome.kind === 'rate-limited') {
+    if (cached) writeCache({ ...cached, backoffUntil: outcome.until });
+    return cached?.data ?? null; // stale beats hammering a spent limit
+  }
+  if (outcome.kind !== 'ok' || !Array.isArray(outcome.body)) {
+    return cached?.data ?? null; // yesterday's answer beats no answer
+  }
+
+  const releases = outcome.body
+    .map(tidyRelease)
+    .filter((r): r is Release => r !== null);
+  const latest = releases.find((r) => !r.prerelease) ?? releases[0] ?? null;
+  if (!latest) return cached?.data ?? null;
+
+  const data = { latest, releases };
+  writeCache({ at: now, etag: outcome.etag, backoffUntil: 0, data });
+  return data;
 }
 
 /* ------------------------------------------------------------------ */
@@ -171,6 +240,24 @@ export async function loadReleases(force = false): Promise<ReleaseData | null> {
 
 export const FALLBACK: ReleaseData = (() => {
   const releases: Release[] = [
+    {
+      tag_name: 'v0.3.4',
+      name: 'Velora v0.3.4 - Terminal in the Editor and TermTint Colours',
+      html_url: `${REPO_URL}/releases/tag/v0.3.4`,
+      published_at: '2026-12-23T14:03:00Z',
+      prerelease: false,
+      body: 'The terminal can live full height in the editor sheet now, sessions and scrollback intact, and TermTint colours are on by default - the complete styling core ported to Rust with credit to Hasher Amin under its MIT licence. Reopening Velora no longer signs you out of GitHub on a passing network failure, closing the last terminal closes the bottom panel, and the launch is lighter. The full notes live on GitHub.',
+      assets: [],
+    },
+    {
+      tag_name: 'v0.3.3',
+      name: 'Velora v0.3.3 - Extensions, Fonts and Themes, Session Restore',
+      html_url: `${REPO_URL}/releases/tag/v0.3.3`,
+      published_at: '2026-12-22T23:25:00Z',
+      prerelease: false,
+      body: 'Declarative extensions arrived, with official Fonts and Themes extensions, detail pages in the editor sheet, and install, disable and uninstall in the sidebar. Velora also reopens your last project and session on launch. The full notes live on GitHub.',
+      assets: [],
+    },
     {
       tag_name: 'v0.3.0',
       name: 'Velora v0.3.0 - Your Work Survives',

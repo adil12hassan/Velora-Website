@@ -4,10 +4,13 @@ import { FALLBACK, loadReleases, type ReleaseData } from './github';
 /* One fetch for the whole site. The provider starts from the honest
    static fallback - so the first paint already tells the truth - then
    swaps in GitHub's answer (or the cache's) when it arrives. It also
-   re-checks every two minutes and whenever the tab becomes visible
-   again, so a release published while the page is open appears without
-   a manual reload. A failed request simply leaves the current answer
-   standing. */
+   re-checks every fifteen minutes, and when the tab becomes visible
+   again if the data is at least five minutes old - frugal on purpose,
+   because GitHub's unauthenticated limit is 60 requests an hour per
+   IP and visitors often share one. A release published while the
+   page is open still appears without a manual reload, just not
+   instantly. A failed or rate-limited request simply leaves the
+   current answer standing. */
 
 interface ReleasesState extends ReleaseData {
   /** True once a live or cached GitHub answer has replaced the fallback. */
@@ -35,7 +38,7 @@ export function ReleasesProvider({ children }: { children: ReactNode }) {
     };
 
     refresh(false);
-    const timer = window.setInterval(() => refresh(true), 2 * 60 * 1000);
+    const timer = window.setInterval(() => refresh(false), 15 * 60 * 1000);
     document.addEventListener('visibilitychange', onVisible);
     window.addEventListener('focus', onVisible);
     return () => {
