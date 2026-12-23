@@ -50,9 +50,9 @@ export function Home() {
           <div className="shot-glow" aria-hidden="true" />
           <picture className="shot-frame relative block rounded-[34px] border border-line-strong bg-[rgba(34,38,62,0.55)] p-2.5 shadow-[0_60px_120px_-40px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-[8px] max-[680px]:rounded-3xl max-[680px]:p-1.5">
             <img
-              src="/assets/velora-app.svg" width="1440" height="900" fetchPriority="high"
+              src="/assets/velora-app-035.svg" width="1680" height="1050" fetchPriority="high"
               className="block h-auto w-full rounded-[25px] max-[680px]:rounded-[18px]"
-              alt="Velora itself, running as a real desktop app. Its welcome screen floats as one large frosted-glass card on a deep ink canvas lit by iris and jade aurora colour, with a centred command island at the top and a capsule dock at the bottom. The greeting reads “Good morning, Adil. What are we building?”"
+              alt="Velora 0.3.5 itself, running as a real desktop app. Its welcome screen floats as one large frosted-glass card on a deep, quiet canvas, with a centred command island at the top and a capsule dock at the bottom. The greeting reads: Still up, Adil. What are we building?"
             />
           </picture>
           <figcaption className="relative mt-[22px] text-sm text-ink-3">
