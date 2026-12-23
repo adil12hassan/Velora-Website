@@ -3,9 +3,11 @@ import { FALLBACK, loadReleases, type ReleaseData } from './github';
 
 /* One fetch for the whole site. The provider starts from the honest
    static fallback - so the first paint already tells the truth - then
-   swaps in GitHub's answer (or the cache's) when it arrives. Pages
-   never refetch on navigation, and a failed request simply leaves the
-   fallback standing. */
+   swaps in GitHub's answer (or the cache's) when it arrives. It also
+   re-checks every two minutes and whenever the tab becomes visible
+   again, so a release published while the page is open appears without
+   a manual reload. A failed request simply leaves the current answer
+   standing. */
 
 interface ReleasesState extends ReleaseData {
   /** True once a live or cached GitHub answer has replaced the fallback. */
@@ -19,15 +21,28 @@ export function ReleasesProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let cancelled = false;
-    loadReleases()
-      .then((data) => {
-        if (!cancelled && data) setState({ ...data, live: true });
-      })
-      .catch(() => {
-        /* the fallback already tells the truth */
-      });
+    const refresh = (force: boolean) => {
+      loadReleases(force)
+        .then((data) => {
+          if (!cancelled && data) setState({ ...data, live: true });
+        })
+        .catch(() => {
+          /* the current answer already tells the truth */
+        });
+    };
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') refresh(true);
+    };
+
+    refresh(false);
+    const timer = window.setInterval(() => refresh(true), 2 * 60 * 1000);
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('focus', onVisible);
     return () => {
       cancelled = true;
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('focus', onVisible);
     };
   }, []);
 

@@ -7,7 +7,7 @@
 /*  release is published. Nobody edits this site to ship a version.   */
 /*                                                                     */
 /*  Ported from the plain-HTML site's app.js, behaviour intact: a     */
-/*  30-minute localStorage cache, a stale fallback when GitHub can't  */
+/*  two-minute localStorage cache, a stale fallback when GitHub can't */
 /*  be reached, and the same installer picking. The one real upgrade  */
 /*  is Zod at the boundary, the way Velora itself validates every     */
 /*  response its Rust core sends - GitHub is an external system too,  */
@@ -123,14 +123,17 @@ function writeCache(data: ReleaseData): void {
 }
 
 async function fetchJson(url: string): Promise<unknown> {
-  const response = await fetch(url, { headers: { Accept: 'application/vnd.github+json' } });
+  const response = await fetch(url, {
+    headers: { Accept: 'application/vnd.github+json' },
+    cache: 'no-store',
+  });
   if (!response.ok) throw new Error(`GitHub answered ${response.status}`);
   return response.json() as Promise<unknown>;
 }
 
-export async function loadReleases(): Promise<ReleaseData | null> {
+export async function loadReleases(force = false): Promise<ReleaseData | null> {
   const cached = readCache();
-  if (cached && Date.now() - cached.at < CACHE_MS) return cached.data;
+  if (!force && cached && Date.now() - cached.at < CACHE_MS) return cached.data;
 
   try {
     const [latestResult, listResult] = await Promise.allSettled([
