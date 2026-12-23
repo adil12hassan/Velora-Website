@@ -86,7 +86,7 @@ export function Home() {
         <Reveal>
           <img src="/assets/velora.svg" alt="" width="64" height="64" className="mx-auto rounded-2xl shadow-float" />
           <h2 id="closing-title" className="display mt-9 text-[clamp(32px,4.4vw,48px)] leading-[1.12]">
-            <em>Velum</em> - a veil, a sail,<br />and the light that moves across one.
+            <em>Velora</em> - a veil, a sail,<br />and the light that moves across one.
           </h2>
           <p className="mx-auto mt-6 max-w-[520px] text-ink-2">
             That's the whole interface, really: glass over moving colour, with the work itself kept
