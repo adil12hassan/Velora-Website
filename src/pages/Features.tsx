@@ -48,7 +48,7 @@ export function Features() {
 
           <Reveal as="article" className="glass-card col-span-full grid grid-cols-[1fr_1.08fr] items-center gap-11 px-[38px] pt-9 pb-10 max-[980px]:grid-cols-1 max-[980px]:gap-8 max-[680px]:px-6">
             <div>
-              {tag('New in v0.3.0')}
+              {tag('Crash recovery')}
               <h3 className="mt-3.5 mb-3 font-display text-[27px] font-[540]">Your work survives</h3>
               <p className={cardBody}>
                 Dirty buffers back themselves up about a second after you stop typing, whatever your
@@ -78,8 +78,10 @@ export function Features() {
 
           <Feature tag={tag('Git, properly')} title="Git that acts">
             Stage and unstage per file or all at once, discard with a confirmation, commit, switch and
-            create branches, pull and push with Git's own output shown, and side-by-side diffs. It runs
-            your system Git with explicit arguments - never a shell string built from input.
+            create branches, fetch, merge, rebase and stash, pull and push with Git's own output shown,
+            and side-by-side diffs. GitHub sign-in runs through the device flow, with the token in your
+            operating system's credential store only. It runs your system Git with explicit arguments -
+            never a shell string built from input.
           </Feature>
           <Feature tag={tag('Previews & browser')} title="See it without leaving">
             Markdown previews in Velora's own type, syncing with the source by line rather than by
@@ -140,6 +142,12 @@ export function Features() {
             unmodified subset of the vscode-icons project, bundled with the app and never
             downloaded - credit to the vscode-icons contributors, licensed CC BY-SA 4.0,
             with branded icons remaining their owners' copyright.
+          </Feature>
+          <Feature tag={tag('Coming in 0.3.5')} title="A new Velora mark">
+            A V made of two frosted-glass panels, iris violet and jade, over a small amber
+            cursor point on a deep ink tile. It replaces the ribbon mark in the app, the
+            welcome screen and Preferences, and every app icon is generated from it - the
+            same mark this site already wears.
           </Feature>
           <Feature tag={tag('Coming in 0.3.5')} title="A quieter Explorer, your indentation">
             The Explorer stops showing <code>.git</code> at all - not at the project root, not

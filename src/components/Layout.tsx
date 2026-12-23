@@ -81,6 +81,7 @@ const NAV = [
   { to: '/download', label: 'Download' },
   { to: '/guide', label: 'Guide' },
   { to: '/releases', label: 'Releases' },
+  { to: '/changelog', label: 'Changelog' },
   { to: '/about', label: 'Open source' },
 ];
 
@@ -192,6 +193,7 @@ export function Layout() {
                 <li><Link to="/guide">Guide</Link></li>
                 <li><Link to="/download">Download</Link></li>
                 <li><Link to="/releases">Releases</Link></li>
+                <li><Link to="/changelog">Changelog</Link></li>
                 <li><Link to="/about">Open source</Link></li>
               </ul>
             </div>

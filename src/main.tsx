@@ -12,6 +12,7 @@ import { Home } from './pages/Home';
 import { Performance } from './pages/Performance';
 import { NotFound } from './pages/NotFound';
 import { Releases } from './pages/Releases';
+import { Changelog } from './pages/Changelog';
 import './index.css';
 
 const root = document.getElementById('root');
@@ -30,6 +31,7 @@ createRoot(root).render(
             <Route path="download" element={<Download />} />
             <Route path="guide" element={<Guide />} />
             <Route path="releases" element={<Releases />} />
+            <Route path="changelog" element={<Changelog />} />
             <Route path="about" element={<About />} />
             <Route path="*" element={<NotFound />} />
           </Route>

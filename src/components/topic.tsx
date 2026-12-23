@@ -40,7 +40,7 @@ export const tag = (text: string) => (
 
 export const COMING: [string, string][] = [
   ['Code extensions', "declarative extensions ship today; code will run in a separate process behind Velora's own small, versioned API"],
-  ['Language servers', 'real diagnostics and go-to-definition - Problems today is open-file markers plus Check project, not a language server'],
+  ['Language servers', 'real diagnostics and go-to-definition - Problems in 0.3.5 is open-file markers plus Check project, not a language server'],
   ['Proper C++ configuration', 'include paths, build tasks, a debugger'],
   ['Split editing', 'two sheets on the canvas'],
   ['File watching', 'the tree refreshes itself'],

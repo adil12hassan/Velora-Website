@@ -2,9 +2,10 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { CodeBlock, PageHead, PageTitle, Reveal, SOURCE_COMMANDS } from '../components/ui';
 
-/* The guide is written from the repository's own README and the 0.3.0
-   release - nothing here is invented, and anything unbuilt carries the
-   same "coming" label the app itself uses. */
+/* The guide is written from the repository's own documentation and the
+   current release, v0.3.4 - nothing here is invented. Work built for
+   0.3.5 is labelled coming, because that release is not out yet, and
+   anything unbuilt carries the same "coming" label the app itself uses. */
 
 const TOC: [string, string][] = [
   ['getting-started', 'Getting started'],
@@ -15,7 +16,8 @@ const TOC: [string, string][] = [
   ['git', 'Git'],
   ['previews', 'Previews & browser'],
   ['autosave', 'Autosave & recovery'],
-  ['settings', 'Settings & themes'],
+  ['settings', 'Settings, fonts & themes'],
+  ['extensions', 'Extensions'],
   ['core', 'What the core enforces'],
   ['coming', 'Coming, honestly'],
 ];
@@ -24,13 +26,15 @@ const SHORTCUTS: [string, string][] = [
   ['Ctrl+K / Ctrl+Shift+P', 'Command palette'],
   ['Ctrl+P', 'Open a file by name'],
   ['Ctrl+Shift+F', 'Search the project'],
+  ['Ctrl+F / Ctrl+H', 'Find, and find and replace, in the file'],
   ['Ctrl+S', 'Save'],
   ['Ctrl+W', 'Close the document'],
   ['Ctrl+B', 'Hide or show the project card'],
-  ['Ctrl+`', 'Terminal'],
+  ['Ctrl+`', 'Show or hide the terminal'],
+  ['Ctrl+Shift+`', 'New terminal'],
   ['F5 / Ctrl+F5', 'Run the current file (HTML previews in-app)'],
   ['F2', 'Rename in the tree'],
-  ['Ctrl+J', 'Output'],
+  ['Ctrl+J', 'Bottom panel - Terminal and Output'],
   ['Ctrl+,', 'Preferences'],
   ['Ctrl+O', 'Open a project'],
   ['Esc', 'Close whatever is floating'],
@@ -67,7 +71,7 @@ export function Guide() {
       <PageTitle title="Velora guide - the studio, piece by piece" />
       <PageHead
         eyebrow="Guide"
-        lede={<>Everything here describes Velora as it really is today, drawn from the repository's own documentation and the 0.3.0 release. When something isn't built yet, it says <em>coming</em> - the same rule the app follows.</>}
+        lede={<>Everything here describes Velora as it really is today, drawn from the repository's own documentation and the current release, v0.3.4. Work built for 0.3.5 is labelled <em>coming</em>, because that release is not out yet - the same rule the app follows.</>}
       >
         The studio,<br /><em>piece by piece.</em>
       </PageHead>
@@ -110,20 +114,28 @@ export function Guide() {
               later pushes. Pulling and rebuilding is the update, for now.
             </p>
             <p>
-              On first launch you'll meet the welcome screen: recent projects, a scratch note that
-              lives inside Velora and survives restarts, and the start screen 0.3.0 added for
-              getting into a project quickly. <strong>Open a project</strong> with the native folder
-              picker (<kbd>Ctrl+O</kbd>) and the Rust core scans it, skipping <code>node_modules</code>,{' '}
-              <code>.git</code>, <code>target</code>, <code>dist</code> and friends while honouring your
-              root <code>.gitignore</code>. Scans are bounded - 16 levels, 20,000 entries - and if a
-              project is large enough to hit a limit, Velora says the tree is partial rather than
-              pretending it isn't.
+              On first launch you'll meet the welcome screen and your recent projects.{' '}
+              <strong>Open a project</strong> with the native folder picker (<kbd>Ctrl+O</kbd>) and
+              the Rust core scans it. The tree shows everything - <code>node_modules</code>,
+              gitignored folders and binary files included - with ignored and heavy entries dimmed
+              and loaded one level at a time when expanded, so opening a project stays fast.
+              Search, replace and the file palette still skip ignored files. Scans are bounded -
+              16 levels, 20,000 entries - and if a project is large enough to hit a limit, Velora
+              says the tree is partial rather than pretending it isn't. Coming in 0.3.5, the
+              Explorer stops showing <code>.git</code> at all.
+            </p>
+            <p>
+              After that, Velora remembers where you were. Launching it reopens the last project
+              with your open tabs, active file, cursor and scroll positions, sidebar and bottom
+              panel - and inactive tabs load lazily, only when you first open them, so launch
+              stays quick. Close project makes the next launch start on the welcome screen.
             </p>
             <p>
               Two honest limits, so you don't discover them the hard way: <code>.gitignore</code>{' '}
               support covers the root file with plain names, folder names, anchored paths and
               wildcards, but not negations or nested ignore files. Binary and non-UTF-8 files are
-              refused with a sentence explaining why, instead of opened as mojibake.
+              refused with a sentence explaining why, instead of opened as mojibake - images are
+              the exception, and they open in a viewer.
             </p>
           </Section>
 
@@ -136,8 +148,8 @@ export function Guide() {
             </p>
             <p>
               The rest of the room arranges itself around that habit. The <strong>project card</strong>{' '}
-              holds your tree, project search and Git behind one segmented control, and all three stay
-              mounted, so a search survives a glance at the tree. Open files are{' '}
+              holds your tree, project search, Git and extensions behind one segmented control, so a
+              search survives a glance at the tree. Open files are{' '}
               <strong>document pills</strong> rather than tabs - a coloured dot names the file family,
               an amber dot means unsaved, middle-click closes. The <strong>context card</strong>{' '}
               appears on the right only when it has something to say: real facts about the open file
@@ -149,7 +161,10 @@ export function Guide() {
               <kbd>Ctrl+Shift+F</kbd> searches the whole project in Rust, with case sensitivity when
               you want it, matches grouped by file, the real timing shown in the card, and a click that
               lands you on the exact line and column. Search reads text files up to 1 MB and returns at
-              most 500 matches, because bounded work is fast work.
+              most 500 matches, because bounded work is fast work. Replace across the project works
+              the careful way: a preview of how many replacements in how many files, each file
+              included or left out, a confirmation before anything is written, atomic writes - and a
+              file open with unsaved changes is named and skipped, never touched.
             </p>
           </Section>
 
@@ -167,7 +182,9 @@ export function Guide() {
             <p>
               Monaco keeps its own editing keys, so <kbd>Ctrl+F</kbd>, <kbd>Alt+↑</kbd>/<kbd>↓</kbd>,
               multi-cursor and the rest behave the way your fingers already expect. Velora only claims
-              the keys that belong to the studio around the editor.
+              the keys that belong to the studio around the editor. Coming in 0.3.5:{' '}
+              <kbd>Alt+Shift+F</kbd> formats the document, <kbd>Ctrl+Shift+M</kbd> opens Problems,{' '}
+              <kbd>Ctrl+G</kbd> goes to a line and <kbd>Alt+Z</kbd> toggles word wrap.
             </p>
           </Section>
 
@@ -183,14 +200,18 @@ export function Guide() {
               land <strong>inside whatever's selected</strong> in the tree - inside a selected folder,
               beside a selected file - typed in place at the right indentation. Nested paths like{' '}
               <code>src/lib/util.ts</code> create their folders along the way. <kbd>F2</kbd> renames
-              inline, delete asks for a real confirmation, and the right-click menu is glass like
-              everything else.
+              inline, delete asks for a real confirmation and sends the file to the Recycle Bin
+              rather than destroying it, and the right-click menu is glass like everything else.
+              The sidebar itself resizes by dragging its edge and collapses with <kbd>Ctrl+B</kbd>.
             </p>
             <p>
               Unsaved work shows an amber dot in the pill, the tree and the save button. Closing a dirty
               document, or opening another project over the top of one, asks you first. And{' '}
-              <kbd>Ctrl+J</kbd> opens the output log: what Velora has actually done this session, with
-              times and timings, if you ever want to check its story.
+              <kbd>Ctrl+J</kbd> toggles the bottom panel, where the Output tab is the session log:
+              what Velora has actually done, with times and timings, if you ever want to check its
+              story. Coming in 0.3.5, a Problems tab joins Output and Terminal on the same header
+              line, with live diagnostics for open files and a Check project button that runs your
+              project's own TypeScript and cargo checks into the same list.
             </p>
           </Section>
 
@@ -198,9 +219,19 @@ export function Guide() {
             <p>
               <kbd>Ctrl+`</kbd> opens a real pseudo-terminal - ConPTY on Windows, PowerShell by
               default, your project as the working directory. Sessions are pills, colours stay intact,
-              and shells keep running while the card is hidden, so a dev server doesn't die because you
-              wanted the editor back. When a server prints its localhost address, Velora offers to open
-              it in the browser card.
+              and shells keep running while the panel is hidden, so a dev server doesn't die because you
+              wanted the editor back. <kbd>Ctrl+Shift+`</kbd> always opens a brand-new terminal, and
+              closing the last one closes the panel by itself. When a server prints its localhost
+              address, Velora offers to open it in the browser card.
+            </p>
+            <p>
+              New terminals wear <strong>TermTint</strong> colours by default - a coloured welcome
+              and palette, an accent banner when F5 runs, green or red exit lines - ported to Rust
+              with credit to Hasher Amin under its MIT licence. Preferences can turn it off, and
+              your shell input and program output are never rewritten. The terminal can also move
+              into the editor area, full height, for long sessions, and back to the panel;
+              sessions, processes and scrollback survive the move both ways. Coming in 0.3.5, two
+              or more terminals get a vertical stack list down the right side, one row per session.
             </p>
             <p>
               <kbd>F5</kbd> runs the file in front of you. Velora saves first, checks the toolchain is
@@ -219,9 +250,12 @@ export function Guide() {
           <Section id="git" title="Git">
             <p>
               The Git card acts; it doesn't just report. Stage and unstage per file or all at once,
-              discard with a confirmation, commit, switch and create branches, initialise a repository,
-              and pull and push with Git's own output shown rather than paraphrased. Diffs are
-              side-by-side, so you can see what you're about to commit before you commit it.
+              discard with a confirmation, commit, switch, create and delete branches, initialise a
+              repository, fetch, merge, rebase, stash, manage remotes, and pull and push with Git's
+              own output shown rather than paraphrased. Force-push goes with a lease, behind a
+              confirmation. A paused merge or rebase shows its conflicted files with Continue and
+              Abort. Diffs are side-by-side, so you can see what you're about to commit before you
+              commit it.
             </p>
             <p>
               Underneath, Velora runs <strong>your system Git</strong> with explicit arguments - never a
@@ -230,9 +264,15 @@ export function Guide() {
               Velora says so.
             </p>
             <p>
-              GitHub sign-in and pull requests inside the app are <span className="coming-badge">coming</span>.
-              Push and pull already work through your own Git credentials; the account-shaped parts are
-              a later round.
+              <strong>GitHub sign-in is real.</strong> It uses GitHub's OAuth device flow - a code in
+              Velora, approved on GitHub, no password in the app and no client secret - and the token
+              lives in the operating system's credential store only. Signing out deletes it, and an
+              already signed-in GitHub CLI is recognised too. Sign-in is required before committing
+              or any GitHub action, enforced in the Rust core as well as the panel; status, diffs,
+              history and staging stay available signed-out, and editing, terminal and previews are
+              never gated. The panel shows your profile and the commit identity this repository will
+              use. Pull requests and issues inside the app are still{' '}
+              <span className="coming-badge">coming</span>, built on this sign-in.
             </p>
           </Section>
 
@@ -240,9 +280,17 @@ export function Guide() {
             <p>
               <strong>Markdown</strong> previews in Velora's own type, with source, split and preview
               modes. The HTML is sanitised, so a README from someone else's repository can't run script
-              in your editor, and relative images resolve through a localhost preview server. Since
-              0.3.0 the preview syncs with the source <strong>by line</strong> rather than by
-              proportion, which is the difference between roughly-there and actually-there.
+              in your editor, and relative images resolve through a localhost preview server. The
+              preview syncs with the source <strong>by line</strong> rather than by proportion,
+              which is the difference between roughly-there and actually-there.
+            </p>
+            <p>
+              <strong>Images</strong> - PNG, JPG, GIF, WebP, BMP, ICO, AVIF - open in a read-only
+              viewer with fit and zoom, and their dimensions, format and size appear in the context
+              card. Autosave and crash recovery never touch them, and anything above 25 MB is
+              refused with a plain message. <strong>SVG</strong> gets Source, Split and Preview
+              views that re-render as you edit; the preview renders through an image data URL, so
+              scripts inside an SVG never run.
             </p>
             <p>
               <strong>HTML</strong> previews with its CSS, JavaScript and images, and reloads{' '}
@@ -262,9 +310,9 @@ export function Guide() {
 
           <Section id="autosave" title="Autosave & recovery">
             <p>
-              This was 0.3.0's whole point: closing Velora, crashing it, or editing a file someone else
-              touched should never cost you work. The behaviour was studied from how VS Code and RSCode
-              do it - the behaviour, not the code - and implemented Velora's way.
+              Closing Velora, crashing it, or editing a file someone else touched should never cost
+              you work. The behaviour was studied from how VS Code and RSCode do it - the behaviour,
+              not the code - and implemented Velora's way.
             </p>
             <ul>
               <li><strong>Hot-exit backup comes first, and it isn't optional.</strong> Dirty buffers back themselves up about a second after you stop typing, whatever your settings say. Close the window, lose power, crash - the next launch offers the work back exactly as you left it.</li>
@@ -279,25 +327,59 @@ export function Guide() {
             </p>
           </Section>
 
-          <Section id="settings" title="Settings & themes">
+          <Section id="settings" title="Settings, fonts & themes">
             <p>
               <kbd>Ctrl+,</kbd> opens preferences, and every preference does something: light, accent,
-              code size, wrapping, line numbers, minimap, the context card. They persist immediately -
-              there's no Apply button, because there's nothing to apply them to later. 0.3.0 added
-              zoom and a monochrome theme picker to the same room.
+              code size, wrapping, line numbers, minimap, the context card, TermTint colours, zoom.
+              They persist immediately - there's no Apply button, because there's nothing to apply
+              them to later. Coming in 0.3.5, a Tab size preference joins them, for projects whose{' '}
+              <code>.editorconfig</code> doesn't speak.
             </p>
             <p>
               Two lights carry the design. <em>Evening</em> is deep ink with aurora colour, the one this
               site wears. <em>Morning</em> is warm paper with soft colour, for daylight and for people
               who simply prefer it. Four accents - Iris, Champagne, Jade and Rose - tint either light
-              without redesigning it.
+              without redesigning it. The Themes extension adds Aurora Dusk, Jade Studio, Champagne
+              Evening and Rose Quartz on top.
             </p>
             <p>
-              Typography isn't configurable into oblivion, and that's deliberate: Fraunces handles
-              headings and the welcome screen, Inter handles the interface, JetBrains Mono handles code
-              with ligatures on. All three ship inside the app, so nothing about how Velora looks depends
-              on a network request. Motion is short and physical throughout, and it respects{' '}
-              <code>prefers-reduced-motion</code>.
+              Code type is yours to choose from ten bundled free fonts - JetBrains Mono, Fira Code,
+              Cascadia Code, Monaspace Neon, Geist Mono, Hack, IBM Plex Mono, Source Code Pro,
+              Iosevka and Victor Mono - with live previews, a ligatures toggle and room for a custom
+              system font name. They apply to editor and terminal, are remembered across restarts,
+              and load lazily so launch stays fast. Fraunces handles headings and the welcome
+              screen, Inter handles the interface. Everything ships inside the app, so nothing about
+              how Velora looks depends on a network request. Motion is short and physical throughout,
+              and it respects <code>prefers-reduced-motion</code>.
+            </p>
+          </Section>
+
+          <Section id="extensions" title="Extensions">
+            <p>
+              Extensions are declarative: themes, fonts, snippets and language packs described by a{' '}
+              <code>velora-extension.json</code> manifest, discovered and validated in the Rust
+              core. No extension code runs. Permissions are declared in the manifest and shown in
+              the sidebar before you trust anything, and an invalid extension reports why it did
+              not load.
+            </p>
+            <p>
+              The sidebar lists Installed and Available extensions with search, and clicking one
+              opens its page in the editor sheet, like opening a file. Install, Uninstall, Disable
+              and Enable live on that page, and so does selection - Select theme in Themes, Select
+              font in Fonts. Official ARQYON Tech extensions ship built in, and your own are added
+              by dropping a folder into the extensions folder; they work locally and are published
+              nowhere. Uninstalling your own extension folder sends it to the Recycle Bin.
+            </p>
+            <p>
+              There is no online marketplace yet, no download counts and no ratings, and the panel
+              says so. Publishing is official-only: only ARQYON Tech releases official extensions,
+              and anyone who wants theirs published requests it through a GitHub issue for review.
+              Coming in 0.3.5, VS Icons joins the official set, installed and enabled by default -
+              file and folder icons in the Explorer, on document pills and in the file palette,
+              from a curated subset of the vscode-icons project. Credit to the vscode-icons
+              contributors; the icons are CC BY-SA 4.0 and branded icons remain their owners'
+              copyright. Code extensions, running in a separate process behind Velora's own small
+              API, are still <span className="coming-badge">coming</span>.
             </p>
           </Section>
 
@@ -305,36 +387,48 @@ export function Guide() {
             <p>
               React never touches the filesystem. Scanning, reading and writing files, searching across a
               tree and asking Git where things stand all run natively in Rust, on Tauri's async runtime
-              so the window never freezes while a large project is read. Velora doesn't even ship Tauri's
-              general filesystem plugin - the folder picker is the only plugin in the app, because every
-              disk operation should go through a checked command.
+              so the window never freezes while a large project is read. Velora doesn't ship Tauri's
+              general filesystem plugin, because every disk operation should go through a checked
+              command.
             </p>
             <ul>
               <li><strong>A path must resolve inside the open project.</strong> Targets are canonicalised before they're compared with the canonical root, so <code>..</code> and symlinks don't provide a way out. New files check their nearest existing ancestor before creating anything.</li>
               <li><strong>Work is bounded.</strong> Scans stop at 16 levels and 20,000 entries, search reads text up to 1 MB and returns at most 500 matches, the editor opens text up to 5 MB. Symlinks are skipped outright, since they're how scans loop forever.</li>
               <li><strong>Boundaries are validated on both sides.</strong> Rust validates its inputs; the interface parses every IPC response and every stored preference with Zod before trusting it. This website does the same with GitHub's answers, for the same reason.</li>
-              <li><strong>No account, no telemetry.</strong> The only network requests Velora makes are ones you asked for - a page in the browser card, a badge in a README, a <code>git pull</code>.</li>
+              <li><strong>The project root is held in Rust.</strong> Commands no longer trust a root value sent by the interface, so the boundary cannot be talked around from the UI side.</li>
+              <li><strong>Deletes are recoverable.</strong> Deleting a file or folder from the tree, and uninstalling a user extension, sends it to the Recycle Bin instead of destroying it.</li>
+              <li><strong>No telemetry.</strong> The only network requests Velora makes are ones you asked for - a page in the browser card, a badge in a README, a <code>git pull</code>, or the GitHub sign-in check.</li>
             </ul>
             <p>
-              One limitation stays on the record rather than in a footnote: the content security policy
-              is still Tauri's scaffold default, and it's worth tightening before Velora is distributed
-              widely. The repository's <a href="https://github.com/adil12hassan/velora-ide/blob/main/SECURITY.md">security policy</a> says
+              The content security policy is strict, with Monaco workers, Tauri IPC, Markdown images,
+              the localhost preview and the in-app browser kept working inside it. Pages in the
+              in-app browser can no longer read the clipboard, and cannot call Tauri commands. The
+              repository's <a href="https://github.com/adil12hassan/velora-ide/blob/main/SECURITY.md">security policy</a> says
               how to report anything you find.
             </p>
           </Section>
 
           <Section id="coming" title="Coming, honestly">
             <p>
-              Extensions are the next big step - Velora's own small API, because studying RSCode showed
-              exactly what reusing another editor's extension host costs, and it isn't worth it. Proper
-              C++ configuration travels with that round.
+              First, 0.3.5 itself: it is built on its release branch and labelled coming until it
+              is published. It brings the Problems tab and Check project, Alt+Shift+F formatting,
+              the VS Icons extension, the terminal stack, .editorconfig respect, a hidden{' '}
+              <code>.git</code> folder and the new frosted-glass Velora mark. The download still
+              serves v0.3.4 today. The <Link to="/changelog">changelog</Link> lists it in full,
+              labelled as in development.
+            </p>
+            <p>
+              Beyond that, the honest list. The app's own Upcoming button carries the same list,
+              with no promised dates:
             </p>
             <ul>
+              <li>Code extensions, running in a separate process behind Velora's own small, versioned API</li>
               <li>Language servers, for real diagnostics and go-to-definition</li>
-              <li>GitHub sign-in and pull requests</li>
-              <li>File watching, so the tree refreshes itself</li>
+              <li>Pull requests and issues inside Velora, built on GitHub sign-in</li>
+              <li>Proper C++ configuration - include paths, build tasks, a debugger</li>
               <li>Split editing - two sheets on the canvas</li>
-              <li>Find-and-replace across a project</li>
+              <li>File watching, so the tree refreshes itself</li>
+              <li>In-app updates, Linux then macOS, and code signing</li>
             </ul>
             <p>
               None of these are drawn in the interface as if they work, and none are described here as if
