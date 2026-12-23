@@ -29,7 +29,7 @@ export function Performance() {
       </section>
 
 
-      <section className="mx-auto max-w-page px-6 pb-[clamp(90px,11vw,150px)]" aria-labelledby="speed-how">
+      <section className="mx-auto max-w-page px-6 max-[680px]:px-5 pb-[clamp(90px,11vw,150px)]" aria-labelledby="speed-how">
         <Reveal className="glass-card grid grid-cols-2 gap-x-14 gap-y-8 px-[38px] pt-9 pb-10 max-[820px]:grid-cols-1 max-[680px]:px-6">
           <div>
             <h2 id="speed-how" className="font-display text-[27px] font-[540]">Where the speed comes from</h2>

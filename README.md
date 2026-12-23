@@ -194,7 +194,7 @@ src/
     ui.tsx              reveals, download buttons in both states, code blocks
   pages/                Home, Design, Features, Performance, Download, Releases, Guide, About, NotFound
 public/assets/
-  velora.svg            the mark, straight from the app
+  velora.svg            the Velora mark (folded V, orbit ring, amber spark)
   velora-app.webp/.jpg  the real desktop app (WebP with a JPEG fallback)
   velora-app-800.webp   the same screenshot, sized for phones
   velora-social.jpg     1200×630, for link previews

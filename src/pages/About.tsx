@@ -11,7 +11,7 @@ const DOCS: [string, string, string][] = [
 
 export function About() {
   return (
-    <div className="mx-auto max-w-page px-6 pt-[clamp(64px,9vw,110px)] pb-[clamp(90px,11vw,150px)]">
+    <div className="mx-auto max-w-page px-6 max-[680px]:px-5 pt-[clamp(64px,9vw,110px)] pb-[clamp(90px,11vw,150px)]">
       <PageTitle title="Velora is open source - ARQYON Tech, MIT, and how it's built" />
       <PageHead
         eyebrow="Open source"

@@ -40,7 +40,7 @@ export function Download() {
   const withDigest = installers.filter((a) => a.digest);
 
   return (
-    <div className="mx-auto max-w-page px-6 pt-[clamp(64px,9vw,110px)] pb-[clamp(90px,11vw,150px)]">
+    <div className="mx-auto max-w-page px-6 max-[680px]:px-5 pt-[clamp(64px,9vw,110px)] pb-[clamp(90px,11vw,150px)]">
       <PageTitle title="Download Velora - Windows first" />
       <PageHead
         eyebrow="Download"

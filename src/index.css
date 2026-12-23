@@ -55,7 +55,7 @@
   color-scheme: dark;
 }
 
-html { scroll-padding-top: 110px; }
+html { scroll-padding-top: 110px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
@@ -69,7 +69,7 @@ body {
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
-@media (max-width: 680px) { body { font-size: 16px; } }
+@media (max-width: 680px) { body { font-size: 16px; } html { scroll-padding-top: 92px; } }
 
 ::selection { background: rgba(157, 140, 255, 0.35); }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 6px; }
@@ -182,7 +182,12 @@ body {
   }
   .btn-ghost:hover { background: var(--color-glass-hover); }
   .btn-large { padding: 15px 30px; font-size: 16px; }
-  @media (max-width: 680px) { .btn-large { padding: 14px 24px; } }
+  @media (max-width: 680px) {
+    /* Thumb-sized, and long download labels wrap inside the button
+       instead of pushing the page sideways on a phone. */
+    .btn { min-height: 46px; max-width: 100%; }
+    .btn-large { padding: 14px 20px; font-size: 15.5px; }
+  }
   .btn small { font-size: 12.5px; font-weight: 500; opacity: 0.72; }
 
   /* CSS-built app pieces: islands, pills, dock. Never fake screenshots. */
@@ -290,7 +295,7 @@ p code, li code, td code, dd code {
 
 /* Prose: release notes (renderer output) and the guide ------------ */
 
-.prose-velora { color: var(--color-ink-2); font-size: 15.5px; min-width: 0; }
+.prose-velora { color: var(--color-ink-2); font-size: 15.5px; min-width: 0; overflow-wrap: break-word; }
 .prose-velora > *:first-child { margin-top: 0; }
 .prose-velora p { margin: 14px 0; }
 .prose-velora h4 { font-family: var(--font-display); font-size: 20px; font-weight: 540; color: var(--color-ink); margin: 28px 0 8px; }
@@ -310,7 +315,7 @@ p code, li code, td code, dd code {
 .prose-velora hr { border: 0; border-top: 1px solid var(--color-line); margin: 26px 0; }
 .prose-velora a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(157,140,255,.4); }
 .prose-velora a:hover { color: #c4b5fd; }
-.table-scroll { overflow-x: auto; margin: 16px 0; }
+.table-scroll { overflow-x: auto; margin: 16px 0; -webkit-overflow-scrolling: touch; }
 .prose-velora table { border-collapse: collapse; font-size: 14px; min-width: 100%; }
 .prose-velora th, .prose-velora td { text-align: left; padding: 10px 16px 10px 0; border-bottom: 1px solid var(--color-line); vertical-align: top; }
 .prose-velora th { color: var(--color-ink); font-weight: 620; }

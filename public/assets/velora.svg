@@ -1,23 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Velora</title>
+  <desc id="desc">A folded V ribbon in Velora iris and jade on a deep ink glass tile, circled by a quiet orbit ring with a small amber spark.</desc>
+  <!-- The Velora mark. Shape after the icon Adil brought on 23 Dec 2026,
+       redrawn as clean vector paths and recoloured into the app's own
+       Evening palette (deep ink, iris, jade, a touch of amber) so it
+       sits calmly in the studio instead of glowing over it. -->
   <defs>
     <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#262a44"/>
-      <stop offset="0.55" stop-color="#161a2c"/>
-      <stop offset="1" stop-color="#0d0f1c"/>
+      <stop offset="0" stop-color="#232742"/>
+      <stop offset="0.52" stop-color="#14172a"/>
+      <stop offset="1" stop-color="#0c0e18"/>
     </linearGradient>
-    <linearGradient id="ribbonA" x1="0" y1="0" x2="0.4" y2="1">
-      <stop offset="0" stop-color="#c4b5fd"/>
-      <stop offset="1" stop-color="#7c6cf0"/>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9d8cff" stop-opacity="0.75"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#7fd1c0" stop-opacity="0.65"/>
     </linearGradient>
-    <linearGradient id="ribbonB" x1="1" y1="0" x2="0.6" y2="1">
-      <stop offset="0" stop-color="#f2d5a7"/>
-      <stop offset="0.5" stop-color="#e8a2b4"/>
-      <stop offset="1" stop-color="#8b7cf6"/>
+    <radialGradient id="wash-iris" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7c6cf0" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#7c6cf0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="wash-jade" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#2da0aa" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#2da0aa" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbon-left" x1="0.1" y1="0" x2="0.75" y2="1">
+      <stop offset="0" stop-color="#c9bcff"/>
+      <stop offset="0.45" stop-color="#9d8cff"/>
+      <stop offset="1" stop-color="#6a58d8"/>
     </linearGradient>
+    <linearGradient id="ribbon-right" x1="1" y1="0.1" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#a8e0d2"/>
+      <stop offset="0.5" stop-color="#6fb7c9"/>
+      <stop offset="1" stop-color="#5a6fd6"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#e8a2b4" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="0" y1="0.35" x2="1" y2="0.65">
+      <stop offset="0" stop-color="#b7a8ff"/>
+      <stop offset="0.55" stop-color="#9d8cff"/>
+      <stop offset="1" stop-color="#7fd1c0"/>
+    </linearGradient>
+    <clipPath id="tile-clip">
+      <rect x="28" y="28" width="456" height="456" rx="118"/>
+    </clipPath>
   </defs>
-  <rect x="2" y="2" width="96" height="96" rx="27" fill="url(#tile)"/>
-  <rect x="2.75" y="2.75" width="94.5" height="94.5" rx="26" fill="none" stroke="#ffffff" stroke-opacity="0.16"/>
-  <path d="M27 27 L50 74" fill="none" stroke="url(#ribbonA)" stroke-width="10.5" stroke-linecap="round"/>
-  <path d="M73 27 L50 74" fill="none" stroke="url(#ribbonB)" stroke-width="10.5" stroke-linecap="round" stroke-opacity="0.92"/>
-  <path d="M73 13.5 C74 17.5 75.5 19 79.5 20 C75.5 21 74 22.5 73 26.5 C72 22.5 70.5 21 66.5 20 C70.5 19 72 17.5 73 13.5 Z" fill="#f4dcb0"/>
+
+  <rect x="28" y="28" width="456" height="456" rx="118" fill="url(#tile)"/>
+  <g clip-path="url(#tile-clip)">
+    <circle cx="118" cy="86" r="230" fill="url(#wash-iris)"/>
+    <circle cx="438" cy="452" r="250" fill="url(#wash-jade)"/>
+    <path d="M-20 372 C120 318 210 430 356 402 C440 386 492 330 532 300 L532 532 L-20 532 Z" fill="#7fd1c0" opacity="0.07"/>
+    <path d="M-20 420 C130 372 236 470 380 438 C452 422 500 376 532 350 L532 532 L-20 532 Z" fill="#9d8cff" opacity="0.08"/>
+    <path d="M-20 118 C90 60 210 44 330 78 C420 104 486 92 532 64 L532 -20 L-20 -20 Z" fill="#ffffff" opacity="0.045"/>
+
+    <!-- Orbit, behind the ribbon -->
+    <ellipse cx="256" cy="268" rx="198" ry="64" transform="rotate(-18 256 268)"
+             fill="none" stroke="url(#orbit)" stroke-width="13" stroke-opacity="0.82"/>
+
+    <!-- The folded V -->
+    <path d="M118 158 H232 L290 374 H234 Z" fill="url(#ribbon-left)" stroke="url(#ribbon-left)" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M256 284 L340 190 H402 L290 374 Z" fill="url(#ribbon-right)" stroke="url(#ribbon-right)" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M118 158 H232 L256 284 L290 374 H234 Z" fill="url(#fold)" opacity="0.5"/>
+    <path d="M232 158 L290 374" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="3"/>
+    <path d="M118 158 H232" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="3" stroke-linecap="round"/>
+    <path d="M340 190 H402" fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Orbit, crossing in front at the lower left -->
+    <path d="M444.3 206.8 A198 64 -18 0 1 67.7 329.2"
+          fill="none" stroke="url(#orbit)" stroke-width="13" stroke-linecap="round"/>
+
+    <!-- The spark -->
+    <path d="M386 96 C389.5 118 396 126.5 418 130 C396 133.5 389.5 142 386 164 C382.5 142 376 133.5 354 130 C376 126.5 382.5 118 386 96 Z"
+          fill="#eec27f"/>
+  </g>
+  <rect x="29.5" y="29.5" width="453" height="453" rx="117" fill="none" stroke="url(#edge)" stroke-width="3"/>
 </svg>

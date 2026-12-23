@@ -86,8 +86,8 @@ const NAV = [
 
 function Brand({ size = 30 }: { size?: number }) {
   return (
-    <Link to="/" className="inline-flex shrink-0 items-center gap-[11px] font-display text-[21px] font-[560] tracking-[0.01em] text-ink" aria-label="Velora - home">
-      <img src="/assets/velora.svg" alt="" width={size} height={size} className="block rounded-lg" />
+    <Link to="/" className="inline-flex shrink-0 items-center gap-[11px] font-display text-[21px] font-[560] tracking-[0.01em] text-ink max-[420px]:gap-2 max-[420px]:text-[19px]" aria-label="Velora - home">
+      <img src="/assets/velora.svg" alt="" width={size} height={size} className="block rounded-lg max-[420px]:h-[26px] max-[420px]:w-[26px]" />
       <span>Velora</span>
     </Link>
   );
@@ -115,7 +115,7 @@ export function Layout() {
       <header className="sticky top-3.5 z-50 mx-auto mt-3.5 max-w-[calc(1180px+48px)] px-6 max-[680px]:px-3.5">
         <nav
           aria-label="Primary"
-          className="flex items-center gap-4 rounded-full border border-line-strong bg-[rgba(26,29,48,0.82)] py-2.5 pr-3 pl-5 shadow-float backdrop-blur-[12px] backdrop-saturate-[1.2] max-[1080px]:flex-wrap max-[1080px]:gap-2.5 max-[1080px]:rounded-[28px] max-[1080px]:pl-[18px]"
+          className="flex items-center gap-4 rounded-full border border-line-strong bg-[rgba(26,29,48,0.82)] py-2.5 pr-3 pl-5 shadow-float backdrop-blur-[12px] backdrop-saturate-[1.2] max-[1080px]:flex-wrap max-[1080px]:gap-2.5 max-[1080px]:rounded-[28px] max-[1080px]:pl-[18px] max-[420px]:gap-2 max-[420px]:pr-2 max-[420px]:pl-3.5"
         >
           <Brand />
           <button
@@ -153,11 +153,11 @@ export function Layout() {
               <span className="max-[1080px]:hidden">GitHub</span>
             </a>
             {primary ? (
-              <a className="btn btn-primary px-5 py-2.5 text-[14.5px] whitespace-nowrap max-[680px]:px-[15px] max-[680px]:py-[9px] max-[680px]:text-[13.5px]" href={primary.browser_download_url}>
+              <a className="btn btn-primary px-5 py-2.5 text-[14.5px] whitespace-nowrap max-[680px]:px-[15px] max-[680px]:py-[9px] max-[680px]:text-[13.5px] max-[420px]:px-3 max-[420px]:text-[13px]" href={primary.browser_download_url}>
                 Download {latest.tag_name}
               </a>
             ) : (
-              <Link className="btn btn-primary px-5 py-2.5 text-[14.5px] whitespace-nowrap max-[680px]:px-[15px] max-[680px]:py-[9px] max-[680px]:text-[13.5px]" to="/download">
+              <Link className="btn btn-primary px-5 py-2.5 text-[14.5px] whitespace-nowrap max-[680px]:px-[15px] max-[680px]:py-[9px] max-[680px]:text-[13.5px] max-[420px]:px-3 max-[420px]:text-[13px]" to="/download">
                 Get Velora
               </Link>
             )}
@@ -170,7 +170,7 @@ export function Layout() {
       </main>
 
       <footer className="border-t border-line bg-[rgba(12,14,24,0.72)] backdrop-blur-[8px]">
-        <div className="mx-auto grid max-w-page grid-cols-[1.4fr_1fr] gap-x-20 gap-y-[50px] px-6 pt-[70px] pb-[50px] max-[680px]:grid-cols-1">
+        <div className="mx-auto grid max-w-page grid-cols-[1.4fr_1fr] gap-x-20 gap-y-[50px] px-6 pt-[70px] pb-[50px] max-[680px]:grid-cols-1 max-[680px]:gap-y-10 max-[680px]:px-5 max-[680px]:pt-14">
           <div>
             <Brand size={28} />
             <p className="mt-5 max-w-[420px] text-[15px] text-ink-2">
@@ -182,7 +182,7 @@ export function Layout() {
               <a className="text-link" href="https://github.com/adil12hassan">Syed Adil Hassan</a>.
             </p>
           </div>
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-10">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-10 max-[680px]:gap-6">
             <div>
               <h3 className="mb-[18px] text-[11.5px] font-[650] tracking-[0.2em] text-ink-3 uppercase">Velora</h3>
               <ul className="grid gap-[11px] text-[15px] text-ink-2 [&_a:hover]:text-ink">

@@ -24,10 +24,10 @@ export function Home() {
     <>
       <PageTitle title="Velora - a quiet studio for code" />
 
-      <section className="mx-auto max-w-page px-6 pt-[clamp(70px,10vw,130px)] text-center" aria-labelledby="hero-title">
+      <section className="mx-auto max-w-page px-6 max-[680px]:px-5 pt-[clamp(70px,10vw,130px)] text-center max-[680px]:pt-14" aria-labelledby="hero-title">
         <Reveal className="mx-auto max-w-[820px]">
           <p className="eyebrow"><span aria-hidden="true" className="mr-1.5 text-amber">✦</span>ARQYON Tech · a personal studio, built properly</p>
-          <h1 id="hero-title" className="display text-[clamp(56px,9vw,108px)] leading-[0.98] tracking-[-0.02em] font-[460]">
+          <h1 id="hero-title" className="display text-[clamp(44px,9vw,108px)] leading-[0.98] tracking-[-0.02em] font-[460]">
             A quiet studio<br /><em>for code.</em>
           </h1>
           <p className="mx-auto mt-8 max-w-[640px] text-[clamp(17px,2vw,19.5px)] text-ink-2">
@@ -63,7 +63,7 @@ export function Home() {
       </section>
 
 
-      <section className="mx-auto max-w-page px-6 pt-[clamp(80px,11vw,150px)]" aria-labelledby="explore-title">
+      <section className="mx-auto max-w-page px-6 max-[680px]:px-5 pt-[clamp(80px,11vw,150px)]" aria-labelledby="explore-title">
         <SectionHead
           eyebrow="Explore Velora"
           lede={<>Each part of the studio has its own page now. Start wherever your curiosity is - the download will still be here when you come back.</>}
@@ -72,7 +72,7 @@ export function Home() {
         </SectionHead>
         <div className="room-grid grid grid-cols-3 gap-[18px] max-[980px]:grid-cols-1">
           {ROOMS.map((room) => (
-            <Reveal as="article" key={room.to} className="glass-card lift px-8 pt-[30px] pb-[34px]">
+            <Reveal as="article" key={room.to} className="glass-card lift px-8 pt-[30px] pb-[34px] max-[680px]:px-6 max-[680px]:pt-7 max-[680px]:pb-8">
               <p className="text-[11px] font-[650] tracking-[0.18em] text-amber uppercase">{room.eyebrow}</p>
               <h3 className="mt-3.5 mb-2.5 font-display text-2xl font-[540] tracking-[-0.01em]">{room.title}</h3>
               <p className="text-[15.5px] text-ink-2">{room.body}</p>
@@ -82,7 +82,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[780px] px-6 pt-[clamp(100px,13vw,180px)] pb-[clamp(90px,11vw,150px)] text-center" aria-labelledby="closing-title">
+      <section className="mx-auto max-w-[780px] px-6 pt-[clamp(100px,13vw,180px)] pb-[clamp(90px,11vw,150px)] text-center max-[680px]:px-5" aria-labelledby="closing-title">
         <Reveal>
           <img src="/assets/velora.svg" alt="" width="64" height="64" className="mx-auto rounded-2xl shadow-float" />
           <h2 id="closing-title" className="display mt-9 text-[clamp(32px,4.4vw,48px)] leading-[1.12]">
@@ -92,7 +92,7 @@ export function Home() {
             That's the whole interface, really: glass over moving colour, with the work itself kept
             calm and opaque in the middle.
           </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3.5 max-[680px]:[&>.btn]:flex-1">
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3.5 max-[680px]:flex-col max-[680px]:items-stretch">
             {primary ? (
               <a className="btn btn-primary btn-large" href={primary.browser_download_url}>Download Velora {latest.tag_name} for Windows</a>
             ) : (

@@ -4,7 +4,7 @@ import { Reveal } from './ui';
 /* Pieces the topic pages share, moved here when Home stopped carrying
    the whole site in one scroll. */
 
-export const section = 'mx-auto max-w-page px-6 pt-[clamp(64px,9vw,110px)] pb-[clamp(90px,11vw,150px)]';
+export const section = 'mx-auto max-w-page px-6 max-[680px]:px-5 pt-[clamp(64px,9vw,110px)] pb-[clamp(90px,11vw,150px)]';
 export const cardTitle = 'font-display text-2xl font-[540] tracking-[-0.01em]';
 export const cardBody = 'text-[15.5px] text-ink-2';
 

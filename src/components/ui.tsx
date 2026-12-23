@@ -64,7 +64,7 @@ export function SectionHead({
   return (
     <Reveal className="mb-[clamp(40px,6vw,68px)] max-w-[760px]">
       <p className="eyebrow">{eyebrow}</p>
-      <h2 className="display text-[clamp(34px,4.6vw,54px)] leading-[1.08]">{children}</h2>
+      <h2 className="display text-[clamp(30px,4.6vw,54px)] leading-[1.08]">{children}</h2>
       {lede ? <p className="mt-[26px] max-w-[680px] text-lg text-ink-2">{lede}</p> : null}
     </Reveal>
   );
@@ -85,7 +85,7 @@ export function PageHead({
         <span aria-hidden="true" className="mr-1.5 text-amber">✦</span>
         {eyebrow}
       </p>
-      <h1 className="display text-[clamp(44px,7vw,76px)] leading-[1.02]">{children}</h1>
+      <h1 className="display text-[clamp(38px,7vw,76px)] leading-[1.02]">{children}</h1>
       {lede ? <p className="mt-7 max-w-[680px] text-lg text-ink-2">{lede}</p> : null}
     </Reveal>
   );
@@ -108,7 +108,7 @@ export function DownloadButtons({
   const { latest } = useReleases();
   const { primary, secondary } = pickInstallers(latest.assets);
   const size = large ? ' btn-large' : '';
-  const row = `flex flex-wrap items-center gap-3.5 ${align === 'center' ? 'justify-center' : 'justify-start'} max-[680px]:[&>.btn]:flex-1`;
+  const row = `flex flex-wrap items-center gap-3.5 ${align === 'center' ? 'justify-center' : 'justify-start'} max-[680px]:flex-col max-[680px]:items-stretch`;
 
   if (primary) {
     return (
@@ -193,7 +193,7 @@ export function CodeBlock({ code, label = 'Copy' }: { code: string; label?: stri
       >
         {text}
       </button>
-      <pre className="overflow-x-auto p-6 pr-24 font-mono text-[13.5px] leading-[1.75] text-[#d8d3f5]">
+      <pre className="overflow-x-auto p-6 pr-24 font-mono text-[13.5px] leading-[1.75] text-[#d8d3f5] max-[680px]:p-4 max-[680px]:pt-[52px]">
         <code>{code}</code>
       </pre>
     </div>

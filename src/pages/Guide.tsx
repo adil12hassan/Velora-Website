@@ -63,7 +63,7 @@ export function Guide() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-page px-6 pt-[clamp(64px,9vw,110px)] pb-[clamp(90px,11vw,150px)]">
+    <div className="mx-auto max-w-page px-6 max-[680px]:px-5 pt-[clamp(64px,9vw,110px)] pb-[clamp(90px,11vw,150px)]">
       <PageTitle title="Velora guide - the studio, piece by piece" />
       <PageHead
         eyebrow="Guide"
@@ -76,7 +76,7 @@ export function Guide() {
         <aside className="sticky top-[110px] max-[880px]:static">
           <nav aria-label="Guide contents" className="glass-card p-3">
             <p className="px-3 pt-2 pb-2.5 text-[10.5px] font-[650] tracking-[0.2em] text-ink-3 uppercase">On this page</p>
-            <ul className="grid gap-0.5 max-[880px]:grid-cols-2 max-[560px]:grid-cols-1">
+            <ul className="grid gap-0.5 max-[880px]:grid-cols-2">
               {TOC.map(([id, label]) => (
                 <li key={id}>
                   <Link

@@ -53,7 +53,7 @@ function ReleaseCard({ release, isLatest }: { release: Release; isLatest: boolea
 export function Releases() {
   const { latest, releases, live } = useReleases();
   return (
-    <div className="mx-auto max-w-page px-6 pt-[clamp(64px,9vw,110px)] pb-[clamp(90px,11vw,150px)]">
+    <div className="mx-auto max-w-page px-6 max-[680px]:px-5 pt-[clamp(64px,9vw,110px)] pb-[clamp(90px,11vw,150px)]">
       <PageTitle title="Velora releases - notes, straight from GitHub" />
       <PageHead
         eyebrow="Releases"
