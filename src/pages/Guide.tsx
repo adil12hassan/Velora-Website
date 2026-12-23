@@ -3,9 +3,8 @@ import { Link } from 'react-router-dom';
 import { CodeBlock, PageHead, PageTitle, Reveal, SOURCE_COMMANDS } from '../components/ui';
 
 /* The guide is written from the repository's own documentation and the
-   current release, v0.3.4 - nothing here is invented. Work built for
-   0.3.5 is labelled coming, because that release is not out yet, and
-   anything unbuilt carries the same "coming" label the app itself uses. */
+   current release, v0.3.5 - nothing here is invented. Anything unbuilt
+   carries the same "coming" label the app itself uses. */
 
 const TOC: [string, string][] = [
   ['getting-started', 'Getting started'],
@@ -71,7 +70,7 @@ export function Guide() {
       <PageTitle title="Velora guide - the studio, piece by piece" />
       <PageHead
         eyebrow="Guide"
-        lede={<>Everything here describes Velora as it really is today, drawn from the repository's own documentation and the current release, v0.3.4. Work built for 0.3.5 is labelled <em>coming</em>, because that release is not out yet - the same rule the app follows.</>}
+        lede={<>Everything here describes Velora as it really is today, drawn from the repository's own documentation and the current release, v0.3.5. Anything not built yet is labelled <em>coming</em> - the same rule the app follows.</>}
       >
         The studio,<br /><em>piece by piece.</em>
       </PageHead>
@@ -121,8 +120,8 @@ export function Guide() {
               and loaded one level at a time when expanded, so opening a project stays fast.
               Search, replace and the file palette still skip ignored files. Scans are bounded -
               16 levels, 20,000 entries - and if a project is large enough to hit a limit, Velora
-              says the tree is partial rather than pretending it isn't. Coming in 0.3.5, the
-              Explorer stops showing <code>.git</code> at all.
+              says the tree is partial rather than pretending it isn't. Since v0.3.5, the
+              Explorer does not show <code>.git</code> at all.
             </p>
             <p>
               After that, Velora remembers where you were. Launching it reopens the last project
@@ -182,7 +181,7 @@ export function Guide() {
             <p>
               Monaco keeps its own editing keys, so <kbd>Ctrl+F</kbd>, <kbd>Alt+↑</kbd>/<kbd>↓</kbd>,
               multi-cursor and the rest behave the way your fingers already expect. Velora only claims
-              the keys that belong to the studio around the editor. Coming in 0.3.5:{' '}
+              the keys that belong to the studio around the editor. New in v0.3.5:{' '}
               <kbd>Alt+Shift+F</kbd> formats the document, <kbd>Ctrl+Shift+M</kbd> opens Problems,{' '}
               <kbd>Ctrl+G</kbd> goes to a line and <kbd>Alt+Z</kbd> toggles word wrap.
             </p>
@@ -209,7 +208,7 @@ export function Guide() {
               document, or opening another project over the top of one, asks you first. And{' '}
               <kbd>Ctrl+J</kbd> toggles the bottom panel, where the Output tab is the session log:
               what Velora has actually done, with times and timings, if you ever want to check its
-              story. Coming in 0.3.5, a Problems tab joins Output and Terminal on the same header
+              story. Since v0.3.5, a Problems tab joins Output and Terminal on the same header
               line, with live diagnostics for open files and a Check project button that runs your
               project's own TypeScript and cargo checks into the same list.
             </p>
@@ -230,7 +229,7 @@ export function Guide() {
               with credit to Hasher Amin under its MIT licence. Preferences can turn it off, and
               your shell input and program output are never rewritten. The terminal can also move
               into the editor area, full height, for long sessions, and back to the panel;
-              sessions, processes and scrollback survive the move both ways. Coming in 0.3.5, two
+              sessions, processes and scrollback survive the move both ways. Since v0.3.5, two
               or more terminals get a vertical stack list down the right side, one row per session.
             </p>
             <p>
@@ -332,7 +331,7 @@ export function Guide() {
               <kbd>Ctrl+,</kbd> opens preferences, and every preference does something: light, accent,
               code size, wrapping, line numbers, minimap, the context card, TermTint colours, zoom.
               They persist immediately - there's no Apply button, because there's nothing to apply
-              them to later. Coming in 0.3.5, a Tab size preference joins them, for projects whose{' '}
+              them to later. Since v0.3.5, a Tab size preference joins them, for projects whose{' '}
               <code>.editorconfig</code> doesn't speak.
             </p>
             <p>
@@ -374,7 +373,7 @@ export function Guide() {
               There is no online marketplace yet, no download counts and no ratings, and the panel
               says so. Publishing is official-only: only ARQYON Tech releases official extensions,
               and anyone who wants theirs published requests it through a GitHub issue for review.
-              Coming in 0.3.5, VS Icons joins the official set, installed and enabled by default -
+              Since v0.3.5, VS Icons is part of the official set, installed and enabled by default -
               file and folder icons in the Explorer, on document pills and in the file palette,
               from a curated subset of the vscode-icons project. Credit to the vscode-icons
               contributors; the icons are CC BY-SA 4.0 and branded icons remain their owners'
@@ -410,16 +409,8 @@ export function Guide() {
 
           <Section id="coming" title="Coming, honestly">
             <p>
-              First, 0.3.5 itself: it is built on its release branch and labelled coming until it
-              is published. It brings the Problems tab and Check project, Alt+Shift+F formatting,
-              the VS Icons extension, the terminal stack, .editorconfig respect, a hidden{' '}
-              <code>.git</code> folder and the new frosted-glass Velora mark. The download still
-              serves v0.3.4 today. The <Link to="/changelog">changelog</Link> lists it in full,
-              labelled as in development.
-            </p>
-            <p>
-              Beyond that, the honest list. The app's own Upcoming button carries the same list,
-              with no promised dates:
+              The honest list of what is not built yet. The app's own Upcoming button carries
+              the same list, with no promised dates:
             </p>
             <ul>
               <li>Code extensions, running in a separate process behind Velora's own small, versioned API</li>

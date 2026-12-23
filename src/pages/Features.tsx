@@ -9,7 +9,7 @@ export function Features() {
       <section className={section} aria-labelledby="features-title">
         <SectionHead
           eyebrow="What works today"
-          lede={<>Everything in the current release below is real, and it's been used to build real things. The next release is labelled <em>Coming in 0.3.5</em> where it appears, because it is not out yet. Anything that isn't built yet is labelled <em>coming</em> - in the app, and here - rather than drawn as if it works. The <Link className="text-link" to="/guide">guide</Link> walks through each piece properly.</>}
+          lede={<>Everything below is in the current release, v0.3.5, and it's been used to build real things. The newest pieces are labelled <em>New in v0.3.5</em> where they appear. Anything that isn't built yet is labelled <em>coming</em> - in the app, and here - rather than drawn as if it works. The <Link className="text-link" to="/guide">guide</Link> walks through each piece properly.</>}
         >
           <span id="features-title">Calm on the surface.<br /><em>Serious underneath.</em></span>
         </SectionHead>
@@ -105,22 +105,21 @@ export function Features() {
 
 
         <Reveal className="mt-14">
-          <h3 className="mb-3 font-display text-2xl font-[460] text-ink-2 italic">Coming in 0.3.5</h3>
+          <h3 className="mb-3 font-display text-2xl font-[460] text-ink-2 italic">New in v0.3.5</h3>
           <p className="mb-[22px] max-w-[720px] text-[15px] text-ink-3">
-            0.3.5 is in development and not released yet, so the download page still serves
-            v0.3.4 from GitHub Releases. These are built on the 0.3.5 branch and arrive with
-            that release - they are not in the installer you can download today.
+            v0.3.5 was released on 24 December 2026, so all of these are in the installer
+            you can download today from GitHub Releases.
           </p>
         </Reveal>
         <div className="grid grid-cols-2 gap-[18px] max-[680px]:grid-cols-1">
-          <Feature tag={tag('Coming in 0.3.5')} title="Format document">
+          <Feature tag={tag('New in v0.3.5')} title="Format document">
             <kbd>Alt+Shift+F</kbd> formats the file in front of you, and the command palette adds
             Format document and Format selection. Buffer only - formatting never saves.
             TypeScript, JavaScript, JSON, CSS, SCSS, Less and HTML use Monaco's bundled
             formatters; Rust goes through your system <code>rustfmt</code>. A language with no
             formatter yet says so plainly instead of pretending.
           </Feature>
-          <Feature tag={tag('Coming in 0.3.5')} title="Problems, and Check project">
+          <Feature tag={tag('New in v0.3.5')} title="Problems, and Check project">
             A Problems tab joins Output and Terminal on one header line in the bottom panel -
             <kbd>Ctrl+Shift+M</kbd> opens it. Live diagnostics for open files, grouped by file,
             with error and warning counts on the tab and in the bottom-right capsule.
@@ -129,13 +128,13 @@ export function Features() {
             and <code>cargo check</code>, fixed commands only, bounded and cancellable.
             It is not a language server - results are as fresh as the last check.
           </Feature>
-          <Feature tag={tag('Coming in 0.3.5')} title="A terminal stack">
+          <Feature tag={tag('New in v0.3.5')} title="A terminal stack">
             With two or more terminals, a vertical list down the right side shows one row per
             session - active highlighted, click to switch, a cross to close just that session,
             a plus for a new one. It works in the bottom panel and in the editor area, and
             switching or closing one terminal never touches the others.
           </Feature>
-          <Feature tag={tag('Coming in 0.3.5')} title="VS Icons, on by default">
+          <Feature tag={tag('New in v0.3.5')} title="VS Icons, on by default">
             File and folder icons in the Explorer, on document pills and in the file palette,
             from a new official extension that is installed and enabled by default. Disabling
             it brings back the letter chips at once, with no restart. The artwork is a curated,
@@ -143,13 +142,13 @@ export function Features() {
             downloaded - credit to the vscode-icons contributors, licensed CC BY-SA 4.0,
             with branded icons remaining their owners' copyright.
           </Feature>
-          <Feature tag={tag('Coming in 0.3.5')} title="A new Velora mark">
+          <Feature tag={tag('New in v0.3.5')} title="A new Velora mark">
             A V made of two frosted-glass panels, iris violet and jade, over a small amber
             cursor point on a deep ink tile. It replaces the ribbon mark in the app, the
             welcome screen and Preferences, and every app icon is generated from it - the
-            same mark this site already wears.
+            same mark this site wears.
           </Feature>
-          <Feature tag={tag('Coming in 0.3.5')} title="A quieter Explorer, your indentation">
+          <Feature tag={tag('New in v0.3.5')} title="A quieter Explorer, your indentation">
             The Explorer stops showing <code>.git</code> at all - not at the project root, not
             nested - while <code>node_modules</code> and the other heavy folders still show
             dimmed. Indentation follows your project's root <code>.editorconfig</code> where

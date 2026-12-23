@@ -3,11 +3,11 @@ import { PageHead, PageTitle, Reveal } from '../components/ui';
 import { REPO_URL } from '../lib/github';
 
 /* The changelog, condensed honestly from the repository's own
-   CHANGELOG.md. The version in development is labelled coming and
-   never described as released; the download still serves the latest
-   published release. Installers and release notes live on /releases,
-   read straight from GitHub - this page is the story of what changed
-   in each version, in plain words. */
+   CHANGELOG.md. The latest published release carries the badge;
+   anything still in development would be labelled coming and never
+   described as released. Installers and release notes live on
+   /releases, read straight from GitHub - this page is the story of
+   what changed in each version, in plain words. */
 
 type Group = { label: string; items: string[] };
 
@@ -22,8 +22,8 @@ type Entry = {
 const ENTRIES: Entry[] = [
   {
     version: '0.3.5',
-    date: 'In development',
-    status: 'coming',
+    date: '24 December 2026',
+    status: 'latest',
     title: 'Problems, formatting and file icons',
     groups: [
       {
@@ -49,7 +49,7 @@ const ENTRIES: Entry[] = [
   {
     version: '0.3.4',
     date: '23 December 2026',
-    status: 'latest',
+    status: 'released',
     title: 'TermTint, a movable terminal, and a calmer dev loop',
     groups: [
       {
@@ -223,12 +223,6 @@ function EntryCard({ entry }: { entry: Entry }) {
           {entry.title}
         </h2>
         <p className="text-sm text-ink-3">{entry.date}</p>
-        {entry.status === 'coming' ? (
-          <p className="mt-5 text-[13.5px] leading-[1.6] text-ink-3">
-            Built on the 0.3.5 branch. The download still serves v0.3.4 until this
-            release is published.
-          </p>
-        ) : null}
       </header>
       <div className="prose-velora min-w-0">
         {entry.groups.map((group) => (
@@ -255,8 +249,8 @@ export function Changelog() {
         lede={
           <>
             What changed in each version, condensed from the repository's own changelog.
-            The version in development is labelled <em>coming</em> and is not released yet -
-            the download still serves v0.3.4. Installers and full release notes live on the{' '}
+            The latest release is v0.3.5, out on 24 December 2026. Installers and full
+            release notes live on the{' '}
             <Link className="text-link" to="/releases">releases page</Link>, read straight
             from GitHub.
           </>
