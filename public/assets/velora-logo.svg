@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Velora">
+  <rect width="512" height="512" rx="116" fill="#0B1B33"/>
+  <!-- right glass panel -->
+  <path d="M352 96h92L292 416h-44L352 96Z" fill="#8FC7B8"/>
+  <!-- left glass panel -->
+  <path d="M68 96h92l128 320H184L68 96Z" fill="#A79BE0"/>
+  <!-- cursor point -->
+  <circle cx="300" cy="416" r="17" fill="#F2A93B"/>
+</svg>

@@ -84,7 +84,7 @@ export function Home() {
 
       <section className="mx-auto max-w-[780px] px-6 pt-[clamp(100px,13vw,180px)] pb-[clamp(90px,11vw,150px)] text-center max-[680px]:px-5" aria-labelledby="closing-title">
         <Reveal>
-          <img src="/assets/velora.svg" alt="" width="64" height="64" className="mx-auto rounded-2xl shadow-float" />
+          <img src="/assets/velora-logo.svg" alt="" width="64" height="64" className="mx-auto rounded-2xl shadow-float" />
           <h2 id="closing-title" className="display mt-9 text-[clamp(32px,4.4vw,48px)] leading-[1.12]">
             <em>Velora</em> - a veil, a sail,<br />and the light that moves across one.
           </h2>

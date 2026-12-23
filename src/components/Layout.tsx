@@ -87,7 +87,7 @@ const NAV = [
 function Brand({ size = 30 }: { size?: number }) {
   return (
     <Link to="/" className="inline-flex shrink-0 items-center gap-[11px] font-display text-[21px] font-[560] tracking-[0.01em] text-ink max-[420px]:gap-2 max-[420px]:text-[19px]" aria-label="Velora - home">
-      <img src="/assets/velora.svg" alt="" width={size} height={size} className="block rounded-lg max-[420px]:h-[26px] max-[420px]:w-[26px]" />
+      <img src="/assets/velora-logo.svg" alt="" width={size} height={size} className="block rounded-lg max-[420px]:h-[26px] max-[420px]:w-[26px]" />
       <span>Velora</span>
     </Link>
   );

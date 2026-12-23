@@ -6,7 +6,7 @@ export function NotFound() {
     <section className="mx-auto flex min-h-[68vh] max-w-[760px] flex-col items-center justify-center px-6 py-24 text-center">
       <PageTitle title="Nothing floats here - Velora" />
       <Reveal>
-        <img src="/assets/velora.svg" alt="" width="64" height="64" className="mx-auto rounded-2xl shadow-float" />
+        <img src="/assets/velora-logo.svg" alt="" width="64" height="64" className="mx-auto rounded-2xl shadow-float" />
         <p className="eyebrow mt-10">404</p>
         <h1 className="display text-[clamp(40px,6.5vw,68px)] leading-[1.04]">
           Nothing floats<br /><em>here.</em>
