@@ -3,7 +3,7 @@ import { PageHead, PageTitle, Reveal } from '../components/ui';
 import { REPO_URL } from '../lib/github';
 
 const DOCS: [string, string, string][] = [
-  ['Licence', 'Apache 2.0 from v0.3.6, with a NOTICE attribution file; v0.3.5 is MIT', 'LICENSE'],
+  ['Licence', 'Apache 2.0 since v0.3.6, with a NOTICE attribution file', 'LICENSE'],
   ['Contributing', 'how a change gets in, and how to prove it', 'CONTRIBUTING.md'],
   ['Security', 'how to report something privately, and what the core enforces', 'SECURITY.md'],
   ['Contributors', 'who shaped it, AI assistance included, plus the good work it stands on', 'CONTRIBUTORS.md'],
@@ -12,10 +12,10 @@ const DOCS: [string, string, string][] = [
 export function About() {
   return (
     <div className="mx-auto max-w-page px-6 max-[680px]:px-5 pt-[clamp(64px,9vw,110px)] pb-[clamp(90px,11vw,150px)]">
-      <PageTitle title="Velora is open source - ARQYON Tech, Apache 2.0 from v0.3.6, and how it's built" />
+      <PageTitle title="Velora is open source - ARQYON Tech, Apache 2.0, and how it's built" />
       <PageHead
         eyebrow="Open source"
-        lede={<>Velora is a personal IDE that happens to be public. It is open source - MIT in the current v0.3.5 download, Apache 2.0 from v0.3.6 with a NOTICE attribution file. Use it, fork it, learn from it, build on it - and the code is the real thing: a Rust core with tests, Zod at every boundary, and nothing in the interface drawn to look finished before it is.</>}
+        lede={<>Velora is a personal IDE that happens to be public. It is open source under Apache 2.0 since v0.3.6, with a NOTICE attribution file. Use it, fork it, learn from it, build on it - and the code is the real thing: a Rust core with tests, Zod at every boundary, and nothing in the interface drawn to look finished before it is.</>}
       >
         Open source,<br /><em>meant sincerely.</em>
       </PageHead>

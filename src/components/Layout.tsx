@@ -209,7 +209,7 @@ export function Layout() {
           </nav>
         </div>
         <p className="mx-auto flex max-w-page flex-wrap justify-between gap-x-10 gap-y-4 border-t border-line px-6 pt-[26px] pb-9 text-[13px] text-ink-3">
-          <span>© 2026 ARQYON Tech · Apache 2.0 from v0.3.6 (v0.3.5 MIT)</span>
+          <span>© 2026 ARQYON Tech · Apache 2.0</span>
           <span>No tracking on this site. It asks GitHub for the latest release, and that's the only request it makes for you.</span>
         </p>
       </footer>

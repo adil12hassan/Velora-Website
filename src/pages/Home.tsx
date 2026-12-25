@@ -40,7 +40,7 @@ export function Home() {
             <DownloadNote />
           </div>
           <ul className="mt-[38px] flex flex-wrap justify-center gap-2" aria-label="Velora at a glance">
-            {['Rust core · Tauri 2', 'Apache 2.0 from v0.3.6', 'No account, no telemetry', 'Works offline'].map((fact) => (
+            {['Rust core · Tauri 2', 'Apache 2.0', 'No account, no telemetry', 'Works offline'].map((fact) => (
               <li key={fact} className="rounded-full border border-line bg-glass-soft px-[15px] py-1.5 text-[13px] font-medium text-ink-2">{fact}</li>
             ))}
           </ul>

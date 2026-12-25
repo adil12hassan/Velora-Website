@@ -22,8 +22,8 @@ type Entry = {
 const ENTRIES: Entry[] = [
   {
     version: '0.3.6',
-    date: 'In development',
-    status: 'coming',
+    date: '25 December 2026',
+    status: 'latest',
     title: 'Offline Git, a draggable terminal, and a simpler licence story',
     groups: [
       {
@@ -36,14 +36,14 @@ const ENTRIES: Entry[] = [
       {
         label: 'Changed',
         items: [
-          'The licence changes to Apache 2.0 from v0.3.6, with a NOTICE file carrying the attribution that redistributors must preserve. The current v0.3.5 download is still MIT.',
+          'The licence is now Apache 2.0, changed from MIT in this release, with a NOTICE file carrying the attribution that redistributors must preserve.',
           'Under the hood, the main interface file keeps splitting into smaller modules for speed and stability, and the road to v1.0.0 is now written down in the repository documentation.',
         ],
       },
       {
         label: 'Removed',
         items: [
-          'TermTint is removed in v0.3.6: the terminal becomes simple and standard, and programs keep their own colours, the way npm and git colour their output in VS Code. The current v0.3.5 download still contains TermTint - this removal arrives with v0.3.6.',
+          'TermTint is removed: the terminal is simple and standard now, and programs keep their own colours, the way npm and git colour their output in VS Code.',
         ],
       },
     ],
@@ -51,7 +51,7 @@ const ENTRIES: Entry[] = [
   {
     version: '0.3.5',
     date: '24 December 2026',
-    status: 'latest',
+    status: 'released',
     title: 'Problems, formatting and file icons',
     groups: [
       {
@@ -277,8 +277,7 @@ export function Changelog() {
         lede={
           <>
             What changed in each version, condensed from the repository's own changelog.
-            The latest release is v0.3.5, out on 24 December 2026, and v0.3.6 is in
-            development - labelled coming below, not released yet. Installers and full
+            The latest release is v0.3.6, out on 25 December 2026. Installers and full
             release notes live on the{' '}
             <Link className="text-link" to="/releases">releases page</Link>, read straight
             from GitHub.

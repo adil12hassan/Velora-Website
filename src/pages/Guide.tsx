@@ -224,17 +224,14 @@ export function Guide() {
               address, Velora offers to open it in the browser card.
             </p>
             <p>
-              In the current v0.3.5 download, new terminals wear <strong>TermTint</strong> colours
-              by default - a coloured welcome and palette, an accent banner when F5 runs, green or
-              red exit lines - ported to Rust with credit to Hasher Amin under its MIT licence, and
-              Preferences can turn it off. TermTint is removed in v0.3.6, which is in development
-              and not released yet: the terminal becomes simple and standard, and programs keep
-              their own colours, the way npm and git colour their output in VS Code. The terminal
+              Since v0.3.6 the terminal is simple and standard - TermTint, which coloured
+              new terminals in v0.3.5, is removed - and programs keep their own colours,
+              the way npm and git colour their output in VS Code. The terminal
               can also move into the editor area, full height, for long sessions, and back to the
               panel; sessions, processes and scrollback survive the move both ways. Since v0.3.5,
               two or more terminals get a vertical stack list down the right side, one row per
-              session. Coming in v0.3.6: drag the terminal between the panel and the editor area,
-              with one header row and a close cross that is always visible.
+              session. Since v0.3.6 you can also drag the terminal between the panel and the
+              editor area, with one header row and a close cross that is always visible.
             </p>
             <p>
               <kbd>F5</kbd> runs the file in front of you. Velora saves first, checks the toolchain is
@@ -270,14 +267,11 @@ export function Guide() {
               <strong>GitHub sign-in is real.</strong> It uses GitHub's OAuth device flow - a code in
               Velora, approved on GitHub, no password in the app and no client secret - and the token
               lives in the operating system's credential store only. Signing out deletes it, and an
-              already signed-in GitHub CLI is recognised too. In the current v0.3.5 download,
-              sign-in is required before committing or any GitHub action, enforced in the Rust
-              core as well as the panel; status, diffs, history and staging stay available
-              signed-out, and editing, terminal and previews are never gated. Coming in v0.3.6,
-              in development and not released yet: local Git works signed out and offline - stage,
-              commit, branch, merge, rebase, stash and history need no login - and sign-in is only
-              for push, pull, fetch and GitHub features. Signing in will also survive an offline
-              reopen instead of looking logged out. The panel shows your profile and the commit identity this repository will
+              already signed-in GitHub CLI is recognised too. Since v0.3.6, local Git works
+              signed out and offline - stage, commit, branch, merge, rebase, stash and history
+              need no login and no network, in the panel and in the Rust core - and sign-in is
+              only for push, pull, fetch and GitHub features. Editing, terminal and previews are
+              never gated. Signing in also survives an offline reopen instead of looking logged out. The panel shows your profile and the commit identity this repository will
               use. Pull requests and issues inside the app are still{' '}
               <span className="coming-badge">coming</span>, built on this sign-in.
             </p>
@@ -337,7 +331,7 @@ export function Guide() {
           <Section id="settings" title="Settings, fonts & themes">
             <p>
               <kbd>Ctrl+,</kbd> opens preferences, and every preference does something: light, accent,
-              code size, wrapping, line numbers, minimap, the context card, terminal colours (TermTint, in v0.3.5; removed in v0.3.6), zoom.
+              code size, wrapping, line numbers, minimap, the context card, zoom. (The terminal colours preference went with TermTint in v0.3.6.)
               They persist immediately - there's no Apply button, because there's nothing to apply
               them to later. Since v0.3.5, a Tab size preference joins them, for projects whose{' '}
               <code>.editorconfig</code> doesn't speak.
@@ -417,11 +411,10 @@ export function Guide() {
 
           <Section id="coming" title="Coming, honestly">
             <p>
-              The honest list of what is not built yet. First, v0.3.6 is in development and
-              not released yet: offline local Git, a draggable terminal with one header row,
-              TermTint removed for a simple standard terminal, and the licence changing to
-              Apache 2.0 from that version. The road from there to v1.0.0 is written down in
-              the repository documentation. Beyond that, the app's own Upcoming button carries
+              The honest list of what is not built yet. v0.3.6 shipped on 25 December 2026
+              with offline local Git, a draggable terminal with one header row, TermTint
+              removed for a simple standard terminal, and the Apache 2.0 licence. The road
+              from there to v1.0.0 is written down in the repository documentation. Beyond that, the app's own Upcoming button carries
               the same list, with no promised dates:
             </p>
             <ul>
