@@ -158,6 +158,41 @@ export function Features() {
         </div>
 
         <Reveal className="mt-14">
+          <h3 className="mb-3 font-display text-2xl font-[460] text-ink-2 italic">Coming in v0.3.6</h3>
+          <p className="mb-[22px] max-w-[720px] text-[15px] text-ink-3">
+            v0.3.6 is in development and not released yet, so none of this is in the
+            v0.3.5 installer you can download today. It is labelled coming here, and
+            in the app, until it ships.
+          </p>
+        </Reveal>
+        <div className="grid grid-cols-2 gap-[18px] max-[680px]:grid-cols-1">
+          <Feature tag={tag('Coming in v0.3.6')} title="Local Git, offline and signed out">
+            Stage, commit, branch, merge, rebase, stash and history will work with no
+            sign-in and no network - committing your own work should never wait on a
+            login. Sign-in stays only for push, pull, fetch and GitHub features, and
+            it will survive an offline reopen instead of looking logged out.
+          </Feature>
+          <Feature tag={tag('Coming in v0.3.6')} title="Drag the terminal, one header row">
+            Drag the terminal between the bottom panel and the editor area, like
+            VS Code, with one clean header row and a close cross that is always
+            visible on every session. Sessions and scrollback survive the move.
+          </Feature>
+          <Feature tag={tag('Coming in v0.3.6')} title="A simple, standard terminal">
+            TermTint is being removed in v0.3.6, so the terminal becomes plain and
+            standard - and programs keep their own colours, the way npm and git
+            colour their output in VS Code. The current v0.3.5 download still
+            contains TermTint; the removal arrives with v0.3.6.
+          </Feature>
+          <Feature tag={tag('Coming in v0.3.6')} title="Apache 2.0, and the road to v1.0.0">
+            The licence changes to Apache 2.0 from v0.3.6, with a NOTICE file
+            carrying the attribution redistributors must preserve; v0.3.5 is still
+            MIT. Behind the scenes the interface keeps splitting into smaller
+            modules for speed, and the road to v1.0.0 is written down in the
+            repository documentation.
+          </Feature>
+        </div>
+
+        <Reveal className="mt-14">
           <h3 className="mb-[22px] font-display text-2xl font-[460] text-ink-2 italic">Coming, and not pretended at today</h3>
           <ul className="grid grid-cols-3 gap-3.5 max-[980px]:grid-cols-1">
             {COMING.map(([name, note]) => (

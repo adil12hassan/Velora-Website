@@ -21,6 +21,34 @@ type Entry = {
 
 const ENTRIES: Entry[] = [
   {
+    version: '0.3.6',
+    date: 'In development',
+    status: 'coming',
+    title: 'Offline Git, a draggable terminal, and a simpler licence story',
+    groups: [
+      {
+        label: 'Added',
+        items: [
+          'Local Git works signed out and offline: stage, commit, branch, merge, rebase, stash, discard, history and diffs need no sign-in and no network. Sign-in is only for push, pull, fetch and GitHub features. Signing in also survives an offline reopen - Velora remembers who is signed in instead of looking logged out when GitHub cannot be reached.',
+          'Drag the terminal between the bottom panel and the editor area, like VS Code, with one header row and a close cross that is always visible on every session.',
+        ],
+      },
+      {
+        label: 'Changed',
+        items: [
+          'The licence changes to Apache 2.0 from v0.3.6, with a NOTICE file carrying the attribution that redistributors must preserve. The current v0.3.5 download is still MIT.',
+          'Under the hood, the main interface file keeps splitting into smaller modules for speed and stability, and the road to v1.0.0 is now written down in the repository documentation.',
+        ],
+      },
+      {
+        label: 'Removed',
+        items: [
+          'TermTint is removed in v0.3.6: the terminal becomes simple and standard, and programs keep their own colours, the way npm and git colour their output in VS Code. The current v0.3.5 download still contains TermTint - this removal arrives with v0.3.6.',
+        ],
+      },
+    ],
+  },
+  {
     version: '0.3.5',
     date: '24 December 2026',
     status: 'latest',
@@ -249,7 +277,8 @@ export function Changelog() {
         lede={
           <>
             What changed in each version, condensed from the repository's own changelog.
-            The latest release is v0.3.5, out on 24 December 2026. Installers and full
+            The latest release is v0.3.5, out on 24 December 2026, and v0.3.6 is in
+            development - labelled coming below, not released yet. Installers and full
             release notes live on the{' '}
             <Link className="text-link" to="/releases">releases page</Link>, read straight
             from GitHub.
